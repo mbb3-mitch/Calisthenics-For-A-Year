@@ -1,0 +1,60 @@
+.node-group {
+  cursor: pointer;
+  .rect {
+    fill: #fff;
+    stroke: steelblue;
+    stroke-width: 3px;
+    width: 16px;
+    height: 16px;
+    rx: 8px;
+    ry: 8px;
+  }
+  .label {
+    font: 16px "Montserrat", "Helvetica", Arial, sans-serif;
+  }
+
+  &.node--root {
+   cursor: default;
+  }
+
+  &.node--root-node {
+    .label {
+      font-size: 24px;
+      fill: #9a9a9a;
+    }
+  }
+  &.node--milestone {
+    .rect {
+      fill: #5e5e5e;
+    }
+  }
+
+  &.node--beginner {
+    .rect {
+      stroke: forestgreen;
+    }
+  }
+  &.node--intermediate {
+    .rect {
+      stroke: dodgerblue;
+    }
+  }
+  &.node--advanced {
+    .rect {
+      stroke: darkorange;
+    }
+  }
+  &.node--elite {
+    stroke: darkred;
+  }
+}
+
+.link {
+  fill: none;
+  stroke: #ccc;
+  stroke-width: 1px;
+}
+
+.d3-component {
+  //background: #eee;
+}
