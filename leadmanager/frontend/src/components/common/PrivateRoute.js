@@ -1,7 +1,6 @@
 import React from 'react';
 import { Route, Redirect } from 'react-router-dom';
 import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
 
 const PrivateRoute = ({ component: Component, auth, ...rest }) => (
   <Route
@@ -9,11 +8,12 @@ const PrivateRoute = ({ component: Component, auth, ...rest }) => (
     render={(props) => {
       if (auth.isLoading) {
         return <h2>Loading...</h2>;
-      } else if (!auth.isAuthenticated) {
-        return <Redirect to="/login" />;
-      } else {
-        return <Component {...props} />;
       }
+      if (!auth.isAuthenticated) {
+        return <Redirect to="/login" />;
+      }
+      // eslint-disable-next-line react/jsx-props-no-spreading
+      return <Component {...props} />;
     }}
   />
 );

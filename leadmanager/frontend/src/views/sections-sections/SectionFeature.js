@@ -373,7 +373,8 @@ function SectionHeader() {
         <div
           className="features-5 section-image"
           style={{
-            backgroundImage: 'url(' + require('../../assets/img/sections/the-how-photographer.jpg') + ')',
+            backgroundImage:
+              'url(' + require('../../assets/img/sections/the-how-photographer.jpg') + ')',
           }}
         >
           <Container>

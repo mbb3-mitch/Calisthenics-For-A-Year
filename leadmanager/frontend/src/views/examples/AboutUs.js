@@ -53,7 +53,10 @@ function AboutUs() {
                   <CardBody>
                     <div className="card-avatar">
                       <a href="#pablo" onClick={(e) => e.preventDefault()}>
-                        <img alt="..." src={require('../../assets/img/faces/ayo-ogunseinde-2.jpg')} />
+                        <img
+                          alt="..."
+                          src={require('../../assets/img/faces/ayo-ogunseinde-2.jpg')}
+                        />
                         <CardTitle tag="h4">Eric Thomson</CardTitle>
                       </a>
                     </div>
@@ -139,7 +142,10 @@ function AboutUs() {
                   <CardBody>
                     <div className="card-avatar">
                       <a href="#pablo" onClick={(e) => e.preventDefault()}>
-                        <img alt="..." src={require('../../assets/img/faces/clem-onojeghuo-2.jpg')} />
+                        <img
+                          alt="..."
+                          src={require('../../assets/img/faces/clem-onojeghuo-2.jpg')}
+                        />
                         <CardTitle tag="h4">Lucas Andrew</CardTitle>
                       </a>
                     </div>

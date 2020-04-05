@@ -161,7 +161,11 @@ function TwitterRedesign() {
                             onClick={(e) => e.preventDefault()}
                           >
                             <div className="avatar">
-                              <Media alt="..." object src={require('../../assets/img/rihanna.jpg')} />
+                              <Media
+                                alt="..."
+                                object
+                                src={require('../../assets/img/rihanna.jpg')}
+                              />
                             </div>
                           </a>
                           <Media body>
@@ -269,7 +273,11 @@ function TwitterRedesign() {
                             onClick={(e) => e.preventDefault()}
                           >
                             <div className="avatar">
-                              <Media alt="..." object src={require('../../assets/img/khaled.jpg')} />
+                              <Media
+                                alt="..."
+                                object
+                                src={require('../../assets/img/khaled.jpg')}
+                              />
                             </div>
                             <div className="retweet">
                               <Button
@@ -429,7 +437,11 @@ function TwitterRedesign() {
                             onClick={(e) => e.preventDefault()}
                           >
                             <div className="avatar">
-                              <Media alt="..." object src={require('../../assets/img/rihanna.jpg')} />
+                              <Media
+                                alt="..."
+                                object
+                                src={require('../../assets/img/rihanna.jpg')}
+                              />
                             </div>
                           </a>
                           <Media body>
@@ -495,7 +507,11 @@ function TwitterRedesign() {
                             onClick={(e) => e.preventDefault()}
                           >
                             <div className="avatar">
-                              <Media alt="..." object src={require('../../assets/img/rihanna.jpg')} />
+                              <Media
+                                alt="..."
+                                object
+                                src={require('../../assets/img/rihanna.jpg')}
+                              />
                             </div>
                           </a>
                           <Media body>
@@ -593,7 +609,11 @@ function TwitterRedesign() {
                             onClick={(e) => e.preventDefault()}
                           >
                             <div className="avatar">
-                              <Media alt="..." object src={require('../../assets/img/billboard.jpeg')} />
+                              <Media
+                                alt="..."
+                                object
+                                src={require('../../assets/img/billboard.jpeg')}
+                              />
                             </div>
                             <div className="retweet">
                               <Button

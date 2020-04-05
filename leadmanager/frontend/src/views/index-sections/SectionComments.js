@@ -227,7 +227,11 @@ function SectionComments() {
                 <Media>
                   <a className="pull-left" href="#pablo" onClick={(e) => e.preventDefault()}>
                     <div className="avatar">
-                      <Media alt="..." object src={require('../../assets/img/faces/joe-gardner-2.jpg')} />
+                      <Media
+                        alt="..."
+                        object
+                        src={require('../../assets/img/faces/joe-gardner-2.jpg')}
+                      />
                     </div>
                   </a>
                   <Media body>
@@ -359,7 +363,11 @@ function SectionComments() {
                 <Form className="form">
                   <a className="pull-left author" href="#pablo" onClick={(e) => e.preventDefault()}>
                     <div className="avatar">
-                      <Media alt="..." object src={require('../../assets/img/faces/kaci-baum-2.jpg')} />
+                      <Media
+                        alt="..."
+                        object
+                        src={require('../../assets/img/faces/kaci-baum-2.jpg')}
+                      />
                     </div>
                   </a>
                   <Media body>

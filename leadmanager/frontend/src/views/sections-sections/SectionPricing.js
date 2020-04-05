@@ -193,7 +193,8 @@ function SectionPricing() {
                   className="card-pricing"
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/daniel-olahh.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/daniel-olahh.jpg') + ')',
                   }}
                 >
                   <CardBody>
@@ -231,7 +232,8 @@ function SectionPricing() {
                   className="card-pricing"
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/forest-bg.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/forest-bg.jpg') + ')',
                   }}
                 >
                   <CardBody>

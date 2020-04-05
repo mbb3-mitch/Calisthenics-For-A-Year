@@ -34,7 +34,10 @@ function SectionExamples() {
               <div className="details-text">Error Page (422)</div>
               <Card className="card-image">
                 <Link to="/error-422" target="_blank">
-                  <img alt="..." src={require('../../assets/img/presentation-page/examples/422.png')} />
+                  <img
+                    alt="..."
+                    src={require('../../assets/img/presentation-page/examples/422.png')}
+                  />
                 </Link>
               </Card>
               <div className="details-text">Discover Page</div>
@@ -123,7 +126,10 @@ function SectionExamples() {
               <div className="details-text">Error Page (404)</div>
               <Card className="card-image">
                 <Link to="/error-404" target="_blank">
-                  <img alt="..." src={require('../../assets/img/presentation-page/examples/404.png')} />
+                  <img
+                    alt="..."
+                    src={require('../../assets/img/presentation-page/examples/404.png')}
+                  />
                 </Link>
               </Card>
               <div className="details-text">Add Product Page</div>
@@ -158,7 +164,10 @@ function SectionExamples() {
               <div className="details-text">Error Page (500)</div>
               <Card className="card-image">
                 <Link to="/error-500" target="_blank">
-                  <img alt="..." src={require('../../assets/img/presentation-page/examples/500.png')} />
+                  <img
+                    alt="..."
+                    src={require('../../assets/img/presentation-page/examples/500.png')}
+                  />
                 </Link>
               </Card>
               <div className="details-text">Landing Page</div>

@@ -116,7 +116,8 @@ function SectionProject() {
                 <Card
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/pavel-kosov.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/pavel-kosov.jpg') + ')',
                   }}
                 >
                   <CardBody>
@@ -146,7 +147,8 @@ function SectionProject() {
                 <Card
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/gukhwa-jang.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/gukhwa-jang.jpg') + ')',
                   }}
                 >
                   <CardBody>
@@ -207,7 +209,8 @@ function SectionProject() {
                 <Card
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/ilya-yakover.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/ilya-yakover.jpg') + ')',
                   }}
                 >
                   <CardBody>

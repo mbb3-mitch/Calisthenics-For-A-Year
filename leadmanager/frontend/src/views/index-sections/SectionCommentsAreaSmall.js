@@ -83,7 +83,11 @@ function SectionCommentsAreaSmall() {
                 <Media>
                   <a className="pull-left" href="#pablo" onClick={(e) => e.preventDefault()}>
                     <div className="avatar">
-                      <Media alt="..." object src={require('../../assets/img/faces/kaci-baum-2.jpg')} />
+                      <Media
+                        alt="..."
+                        object
+                        src={require('../../assets/img/faces/kaci-baum-2.jpg')}
+                      />
                     </div>
                   </a>
                   <Media body>

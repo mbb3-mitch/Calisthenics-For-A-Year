@@ -1,14 +1,5 @@
 import React from 'react';
-import {
-  Button,
-  Card,
-  CardBody,
-  CardFooter,
-  CardTitle,
-  Col,
-  Modal,
-  Row,
-} from 'reactstrap';
+import { Button, Card, CardBody, CardFooter, CardTitle, Col, Modal, Row } from 'reactstrap';
 
 function SkillTreeModal(props) {
   const { isOpen, toggle, data = {} } = props;

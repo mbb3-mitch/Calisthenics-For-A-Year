@@ -578,7 +578,8 @@ function SectionBlog() {
                 <Card
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/forest-bg.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/forest-bg.jpg') + ')',
                   }}
                 >
                   <CardBody>
@@ -614,7 +615,8 @@ function SectionBlog() {
                 <Card
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/pavel-kosov.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/pavel-kosov.jpg') + ')',
                   }}
                 >
                   <CardBody>
@@ -648,7 +650,8 @@ function SectionBlog() {
                 <Card
                   data-background="image"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/ilya-yakover.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/ilya-yakover.jpg') + ')',
                   }}
                 >
                   <CardBody>

@@ -119,7 +119,8 @@ function SectionTestimonials() {
         <div
           className="testimonials-1 section-image"
           style={{
-            backgroundImage: 'url(' + require('../../assets/img/sections/uriel-soberanes.jpg') + ')',
+            backgroundImage:
+              'url(' + require('../../assets/img/sections/uriel-soberanes.jpg') + ')',
           }}
         >
           <Container>

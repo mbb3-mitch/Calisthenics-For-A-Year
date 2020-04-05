@@ -153,7 +153,8 @@ function SectionCards() {
               <Card
                 data-background="image"
                 style={{
-                  backgroundImage: 'url(' + require('../../assets/img/sections/rawpixel-com.jpg') + ')',
+                  backgroundImage:
+                    'url(' + require('../../assets/img/sections/rawpixel-com.jpg') + ')',
                 }}
               >
                 <CardBody>
@@ -485,7 +486,8 @@ function SectionCards() {
                 className="card-pricing"
                 data-background="image"
                 style={{
-                  backgroundImage: 'url(' + require('../../assets/img/sections/mika-matin.jpg') + ')',
+                  backgroundImage:
+                    'url(' + require('../../assets/img/sections/mika-matin.jpg') + ')',
                 }}
               >
                 <CardBody>
@@ -552,7 +554,8 @@ function SectionCards() {
               <Card
                 data-background="image"
                 style={{
-                  backgroundImage: 'url(' + require('../../assets/img/sections/david-marcu.jpg') + ')',
+                  backgroundImage:
+                    'url(' + require('../../assets/img/sections/david-marcu.jpg') + ')',
                 }}
               >
                 <CardBody>
@@ -582,7 +585,8 @@ function SectionCards() {
               <Card
                 data-background="image"
                 style={{
-                  backgroundImage: 'url(' + require('../../assets/img/sections/leonard-cotte.jpg') + ')',
+                  backgroundImage:
+                    'url(' + require('../../assets/img/sections/leonard-cotte.jpg') + ')',
                 }}
               >
                 <CardBody>
@@ -652,7 +656,8 @@ function SectionCards() {
                 <div
                   className="card-cover"
                   style={{
-                    backgroundImage: 'url(' + require('../../assets/img/sections/pavel-kosov.jpg') + ')',
+                    backgroundImage:
+                      'url(' + require('../../assets/img/sections/pavel-kosov.jpg') + ')',
                   }}
                 />
                 <div className="card-avatar border-white">

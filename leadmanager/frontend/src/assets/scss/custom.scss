@@ -10,11 +10,11 @@
     ry: 8px;
   }
   .label {
-    font: 16px "Montserrat", "Helvetica", Arial, sans-serif;
+    font: 16px 'Montserrat', 'Helvetica', Arial, sans-serif;
   }
 
   &.node--root {
-   cursor: default;
+    cursor: default;
   }
 
   &.node--root-node {

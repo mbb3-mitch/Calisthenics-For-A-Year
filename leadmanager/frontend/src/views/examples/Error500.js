@@ -22,7 +22,8 @@ function Error500() {
       <div
         className="background-img"
         style={{
-          backgroundImage: 'url(' + require('../../assets/img/sections/the-how-photographer.jpg') + ')',
+          backgroundImage:
+            'url(' + require('../../assets/img/sections/the-how-photographer.jpg') + ')',
         }}
       >
         <div className="filter" />

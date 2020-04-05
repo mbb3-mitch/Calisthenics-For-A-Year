@@ -1,4 +1,4 @@
-import React, {Fragment} from 'react';
+import React, { Fragment } from 'react';
 import Form from './Form';
 import Leads from './Leads';
 
@@ -8,9 +8,9 @@ export default function Dashboard() {
   return (
     <Fragment>
       <div className="container">
-        <Header/>
-        <Form/>
-        <Leads/>
+        <Header />
+        <Form />
+        <Leads />
       </div>
     </Fragment>
   );
