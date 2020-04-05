@@ -57,10 +57,10 @@ function ColorNavbar() {
         <Container>
           <div className="navbar-translate">
             <NavbarBrand id="navbar-brand" to="/index" tag={Link}>
-              Paper Kit PRO React
+              Calisthenics For A Year
             </NavbarBrand>
             <UncontrolledTooltip placement="bottom" target="navbar-brand">
-              Paper Kit PRO React
+              Calisthenics For A Year
             </UncontrolledTooltip>
             <button
               className="navbar-toggler"

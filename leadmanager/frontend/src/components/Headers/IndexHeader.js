@@ -16,7 +16,7 @@ function IndexHeader() {
         <div className="filter" />
         <div className="content-center">
           <div className="motto">
-            <h1 className="text-center">Paper Kit PRO React</h1>
+            <h1 className="text-center">Calisthenics For A Year</h1>
             <h3 className="text-center">Components</h3>
           </div>
         </div>
