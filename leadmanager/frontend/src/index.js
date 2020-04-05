@@ -51,6 +51,7 @@ import Settings from './views/examples/Settings.js';
 import TwitterRedesign from './views/examples/TwitterRedesign.js';
 // others
 
+/*
 ReactDOM.render(
   <BrowserRouter>
     <Switch>
@@ -82,3 +83,6 @@ ReactDOM.render(
   </BrowserRouter>,
   document.getElementById('root'),
 );
+*/
+
+import App from './components/App';
