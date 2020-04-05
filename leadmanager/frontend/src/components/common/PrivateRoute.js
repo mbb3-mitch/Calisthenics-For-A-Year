@@ -6,10 +6,10 @@ const PrivateRoute = ({ component: Component, auth, ...rest }) => (
   <Route
     {...rest}
     render={(props) => {
-      if (auth.isLoading) {
-        return <h2>Loading...</h2>;
-      }
       if (!auth.isAuthenticated) {
+        if (auth.isLoading || auth.token) {
+          return <h2>Loading...</h2>;
+        }
         return <Redirect to="/login" />;
       }
       // eslint-disable-next-line react/jsx-props-no-spreading
