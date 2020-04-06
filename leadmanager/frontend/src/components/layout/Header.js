@@ -7,7 +7,7 @@ function Header() {
   const [collapseOpen, setCollapseOpen] = React.useState(false);
   const [bodyClick, setBodyClick] = React.useState(false);
   React.useEffect(() => {
-    let headroom = new Headroom(document.getElementById('navbar-main'));
+    const headroom = new Headroom(document.getElementById('navbar-main'));
     // initialise
     headroom.init();
   });
