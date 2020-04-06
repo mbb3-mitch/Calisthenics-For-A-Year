@@ -9,9 +9,12 @@ import store from './store';
 // styles
 import './assets/css/bootstrap.min.css';
 import './assets/scss/paper-kit.scss';
+import './assets/scss/paper-kit-overrides.scss';
+
+import './assets/scss/custom.scss';
 import './assets/demo/demo.css';
 import './assets/demo/react-demo.css';
-import './assets/scss/custom.scss';
+import './assets/demo/react-demo.css';
 
 import Dashboard from './components/leads/Dashboard';
 import SkillTree from './views/examples/SkillTree';
