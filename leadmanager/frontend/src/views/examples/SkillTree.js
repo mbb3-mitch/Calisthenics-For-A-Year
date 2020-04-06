@@ -4,7 +4,7 @@ import React from 'react';
 import { Container, Row, Col } from 'reactstrap';
 
 // core components
-import DangerNavbar from '../../components/Navbars/DangerNavbar.js';
+import Header from '../../components/layout/Header.js';
 import FooterWhite from '../../components/Footers/FooterWhite.js';
 import SkillTree from '../../components/D3/SkillTree/SkillTree.js';
 
@@ -22,7 +22,7 @@ function Discover() {
   });
   return (
     <>
-      <DangerNavbar />
+      <Header />
       <div className="wrapper">
         <div className="wrapper">
           <div className="main">

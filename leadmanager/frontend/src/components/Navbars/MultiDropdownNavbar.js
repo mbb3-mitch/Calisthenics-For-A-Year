@@ -56,7 +56,7 @@ function MultiDropdownNavbar() {
       <Navbar className={classnames('fixed-top', navbarColor)} id="navbar-main" expand="lg">
         <Container>
           <div className="navbar-translate">
-            <NavbarBrand id="navbar-brand" to="/index" tag={Link}>
+            <NavbarBrand id="navbar-brand" to="/" tag={Link}>
               Calisthenics For A Year
             </NavbarBrand>
             <UncontrolledTooltip placement="bottom" target="navbar-brand">
@@ -136,7 +136,7 @@ function MultiDropdownNavbar() {
                   Components
                 </DropdownToggle>
                 <DropdownMenu className="dropdown-danger" right>
-                  <DropdownItem to="/index" tag={Link}>
+                  <DropdownItem to="/" tag={Link}>
                     All Components
                   </DropdownItem>
                   <DropdownItem to="/presentation" tag={Link}>

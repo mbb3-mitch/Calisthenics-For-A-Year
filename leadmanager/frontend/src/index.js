@@ -1,4 +1,4 @@
-import React, { Component, Fragment } from 'react';
+import React, { Component } from 'react';
 import ReactDOM from 'react-dom';
 import { BrowserRouter as Router, Route, Switch, Redirect } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -14,7 +14,6 @@ import './assets/scss/paper-kit-overrides.scss';
 import './assets/scss/custom.scss';
 import './assets/demo/demo.css';
 import './assets/demo/react-demo.css';
-import './assets/demo/react-demo.css';
 
 import Dashboard from './components/leads/Dashboard';
 import SkillTree from './views/examples/SkillTree';
@@ -26,7 +25,7 @@ import PrivateRoute from './components/common/PrivateRoute';
 import { loadUser } from './actions/auth';
 import Index from './views/Index';
 
-//For Development
+// For Development
 import NucleoIcons from './views/NucleoIcons';
 import Sections from './views/Sections';
 import Presentation from './views/Presentation';

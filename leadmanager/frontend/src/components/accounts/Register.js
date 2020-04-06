@@ -11,7 +11,10 @@ function Register() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [password2, setPassword2] = useState('');
-  const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const [loading, setLoading] = useState(false);
+  const auth = useSelector((state) => state.auth);
+  const errors = useSelector((state) => state.errors);
+  const { isAuthenticated } = auth;
   const dispatch = useDispatch();
 
   const onSubmit = (e) => {
@@ -25,6 +28,7 @@ function Register() {
         email,
       };
       dispatch(register(newUser));
+      setLoading(true);
       setUsername('');
       setEmail('');
       setPassword('');
@@ -34,6 +38,7 @@ function Register() {
 
   document.documentElement.classList.remove('nav-open');
   React.useEffect(() => {
+    setLoading(false);
     document.body.classList.add('register-page');
     document.body.classList.add('full-screen');
     window.scrollTo(0, 0);
@@ -42,7 +47,7 @@ function Register() {
       document.body.classList.remove('register-page');
       document.body.classList.remove('full-screen');
     };
-  });
+  }, [auth, errors]);
   if (isAuthenticated) {
     return <Redirect to="/" />;
   }
@@ -51,7 +56,7 @@ function Register() {
       <div
         className="page-header"
         style={{
-          backgroundImage: 'url(' + require('../../assets/img/sections/soroush-karimi.jpg') + ')',
+          backgroundImage: `url(${  require('../../assets/img/sections/soroush-karimi.jpg')  })`,
         }}
       >
         <div className="filter" />
@@ -95,7 +100,7 @@ function Register() {
               </div>
             </Col>
             <Col className="mr-auto" lg="6" md="6" sm="5" xs="12">
-              <LoadingMask>
+              <LoadingMask loading={loading}>
                 <Card className="card-register">
                   <CardTitle className="text-center" tag="h3">
                     Register

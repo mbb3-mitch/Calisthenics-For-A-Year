@@ -1,68 +1,51 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { Button } from 'reactstrap';
-import { logout } from '../../actions/auth';
+import { Collapse, Container, Navbar, NavbarBrand } from 'reactstrap';
+import NavElement from './NavElement';
+import Headroom from 'headroom.js';
 
 function Header() {
-  const auth = useSelector((state) => state.auth);
-  const dispatch = useDispatch();
-
-  const { isAuthenticated, user } = auth;
-
-  const authLinks = (
-    <ul className="navbar-nav ml-auto mt-2 mt-lg-0">
-      <span className="navbar-text mr-3">
-        <strong>{user ? `Welcome ${user.username}` : ''}</strong>
-      </span>
-      <li className="nav-item">
-        <Button
-          onClick={(e) => dispatch(logout(auth))}
-          className="nav-link btn btn-info btn-sm text-light"
-        >
-          Logout
-        </Button>
-      </li>
-    </ul>
-  );
-
-  const guestLinks = (
-    <ul className="navbar-nav ml-auto mt-2 mt-lg-0">
-      <li className="nav-item">
-        <Link to="/register" className="nav-link">
-          Register
-        </Link>
-      </li>
-      <li className="nav-item">
-        <Link to="/login" className="nav-link">
-          Login
-        </Link>
-      </li>
-    </ul>
-  );
-
+  const [collapseOpen, setCollapseOpen] = React.useState(false);
+  const [bodyClick, setBodyClick] = React.useState(false);
+  React.useEffect(() => {
+    let headroom = new Headroom(document.getElementById('navbar-main'));
+    // initialise
+    headroom.init();
+  });
   return (
-    <nav className="navbar navbar-expand-sm navbar-light bg-light">
-      <div className="container">
-        <Button
-          className="navbar-toggler"
-          type="button"
-          data-toggle="collapse"
-          data-target="#navbarTogglerDemo01"
-          aria-controls="navbarTogglerDemo01"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon" />
-        </Button>
-        <div className="collapse navbar-collapse" id="navbarTogglerDemo01">
-          <a className="navbar-brand" href="#">
-            Lead Manager
-          </a>
-        </div>
-        {isAuthenticated ? authLinks : guestLinks}
-      </div>
-    </nav>
+    <>
+      {bodyClick ? (
+        <div
+          id="bodyClick"
+          onClick={() => {
+            document.documentElement.classList.toggle('nav-open');
+            setBodyClick(false);
+            setCollapseOpen(false);
+          }}
+        />
+      ) : null}
+      <Navbar className="fixed-top" expand="lg" id="navbar-main">
+        <Container>
+          <NavbarBrand href="/">Calisthenics For A Year</NavbarBrand>
+          <button
+            className="navbar-toggler navbar-toggler-right"
+            id="navbarSupportedContent3"
+            type="button"
+            onClick={() => {
+              document.documentElement.classList.toggle('nav-open');
+              setBodyClick(true);
+              setCollapseOpen(true);
+            }}
+          >
+            <span className="navbar-toggler-bar" />
+            <span className="navbar-toggler-bar" />
+            <span className="navbar-toggler-bar" />
+          </button>
+          <Collapse navbar isOpen={collapseOpen}>
+            <NavElement />
+          </Collapse>
+        </Container>
+      </Navbar>
+    </>
   );
 }
 

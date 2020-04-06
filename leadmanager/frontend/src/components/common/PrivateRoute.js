@@ -1,6 +1,7 @@
 import React from 'react';
 import { Route, Redirect } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import LoadingMask from './LoadingMask';
 
 const PrivateRoute = ({ component: Component, ...rest }) => {
   const auth = useSelector((state) => state.auth);
@@ -11,8 +12,7 @@ const PrivateRoute = ({ component: Component, ...rest }) => {
       render={(props) => {
         if (!auth.isAuthenticated) {
           if (auth.isLoading || auth.token) {
-            // TODO: CREATE LOADING MASK
-            return <h2>Loading...</h2>;
+            return <LoadingMask loading />;
           }
           return <Redirect to="/login" />;
         }

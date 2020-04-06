@@ -15,10 +15,10 @@ export class Alerts extends Component {
       if (error.msg.name) alert.error(`Name: ${error.msg.name.join()}`);
       if (error.msg.email) alert.error(`Email: ${error.msg.email.join()}`);
       if (error.msg.message) alert.error(`Message: ${error.msg.message.join()}`);
-      if (error.msg.username) alert.error(error.msg.username.join());
-      if (error.msg.email) alert.error(error.msg.email.join());
-      if (error.msg.password) alert.error(error.msg.password.join());
-      if (error.msg.password2) alert.error(error.msg.password2.join());
+      if (error.msg.username) alert.error(`Username: ${error.msg.username.join()}`);
+      if (error.msg.email) alert.error(`Email: ${error.msg.email.join()}`);
+      if (error.msg.password) alert.error(`Password: ${error.msg.password.join()}`);
+      if (error.msg.password2) alert.error(`Confirm Password: ${error.msg.password2.join()}`);
       if (error.msg.non_field_errors) alert.error(error.msg.non_field_errors.join());
     }
 
