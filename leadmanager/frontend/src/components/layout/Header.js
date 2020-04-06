@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../../actions/auth';
+import { Button, Card, CardTitle, Col, Container, Form, Input, Row } from 'reactstrap';
 
 function Header() {
   const auth = useSelector((state) => state.auth);
@@ -15,9 +16,12 @@ function Header() {
         <strong>{user ? `Welcome ${user.username}` : ''}</strong>
       </span>
       <li className="nav-item">
-        <button onClick={dispatch(logout)} className="nav-link btn btn-info btn-sm text-light">
+        <Button
+          onClick={(e) => dispatch(logout(auth))}
+          className="nav-link btn btn-info btn-sm text-light"
+        >
           Logout
-        </button>
+        </Button>
       </li>
     </ul>
   );
@@ -40,7 +44,7 @@ function Header() {
   return (
     <nav className="navbar navbar-expand-sm navbar-light bg-light">
       <div className="container">
-        <button
+        <Button
           className="navbar-toggler"
           type="button"
           data-toggle="collapse"
@@ -50,7 +54,7 @@ function Header() {
           aria-label="Toggle navigation"
         >
           <span className="navbar-toggler-icon" />
-        </button>
+        </Button>
         <div className="collapse navbar-collapse" id="navbarTogglerDemo01">
           <a className="navbar-brand" href="#">
             Lead Manager
