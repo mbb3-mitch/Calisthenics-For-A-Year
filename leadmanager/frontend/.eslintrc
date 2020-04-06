@@ -5,10 +5,7 @@
     "allowImportExportEverywhere": false,
     "codeFrame": false
   },
-  "extends": [
-    "airbnb",
-    "prettier"
-  ],
+  "extends": ["airbnb", "prettier"],
   "env": {
     "browser": true,
     "jest": true
@@ -20,20 +17,20 @@
         "code": 100
       }
     ],
-    "prefer-promise-reject-errors": [
-      "off"
-    ],
-    "react/jsx-filename-extension": [
-      "off"
-    ],
-    "react/jsx-props-no-spreading": [
-      "off"
-    ],
-    "react/prop-types": [
-      "warn"
-    ],
-    "no-return-assign": [
-      "off"
+    "prefer-promise-reject-errors": ["off"],
+    "react/jsx-filename-extension": ["off"],
+    "react/jsx-props-no-spreading": ["off"],
+    "react/prop-types": ["warn"],
+    "no-return-assign": ["off"],
+    "jsx-a11y/label-has-associated-control": [
+      0,
+      {
+        "labelComponents": ["CustomLabel"],
+        "labelAttributes": ["inputLabel"],
+        "controlComponents": ["CustomInput"],
+        "assert": "both",
+        "depth": 3
+      }
     ]
   }
 }
