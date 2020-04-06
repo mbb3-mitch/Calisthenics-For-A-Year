@@ -13,16 +13,19 @@ function Login() {
   const onSubmit = (e) => {
     e.preventDefault();
     dispatch(login(username, password));
-  };
+    setUsername('');
+    setPassword('');
+  }
 
   document.documentElement.classList.remove('nav-open');
   React.useEffect(() => {
+    // For some reason the login page card has horrible styles so we just simulate a register page
     document.body.classList.add('register-page');
     document.body.classList.add('full-screen');
     window.scrollTo(0, 0);
     document.body.scrollTop = 0;
     return function cleanup() {
-      document.body.classList.remove('login-page');
+      document.body.classList.remove('register-page');
       document.body.classList.remove('full-screen');
     };
   });
@@ -33,7 +36,7 @@ function Login() {
 
   return (
     <>
-      <div className="wrapper">
+      <div className="wrapper login-page">
         <div
           className="page-header"
           style={{
@@ -65,7 +68,6 @@ function Login() {
                     <div className="line r" />
                   </div>
                   <Form className="register-form" onSubmit={onSubmit}>
-                    <label>Username</label>
                     <Input
                       type="text"
                       className="no-border"
@@ -74,7 +76,6 @@ function Login() {
                       onChange={(e) => setUsername(e.target.value)}
                       value={username}
                     />
-                    <label>Password</label>
                     <Input
                       type="password"
                       className="no-border"

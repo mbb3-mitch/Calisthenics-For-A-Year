@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { Button } from 'reactstrap';
 import { logout } from '../../actions/auth';
-import { Button, Card, CardTitle, Col, Container, Form, Input, Row } from 'reactstrap';
 
 function Header() {
   const auth = useSelector((state) => state.auth);

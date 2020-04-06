@@ -58,3 +58,21 @@
 .d3-component {
   //background: #eee;
 }
+
+
+.loading-mask-wrapper {
+  position: relative;
+  .loading-mask {
+    position: absolute;
+    z-index: 1000;
+    background: rgba(100,100,100,.5);
+    width: 100%;
+    height: 100%;
+    text-align: center;
+  }
+  .loading-mask-spinner {
+    position: absolute;
+    top: calc(50% - #{80px / 2});
+    left: calc(50% - #{80px / 2});
+  }
+}

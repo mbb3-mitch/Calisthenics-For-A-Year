@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Link, Redirect } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { Button, Card, CardTitle, Col, Container, Form, Input, Row } from 'reactstrap';
+import LoadingMask from '../common/LoadingMask';
 import { createMessage } from '../../actions/messages';
 import { register } from '../../actions/auth';
 
@@ -23,70 +25,139 @@ function Register() {
         email,
       };
       dispatch(register(newUser));
+      setUsername('');
+      setEmail('');
+      setPassword('');
+      setPassword2('');
     }
   };
 
+  document.documentElement.classList.remove('nav-open');
+  React.useEffect(() => {
+    document.body.classList.add('register-page');
+    document.body.classList.add('full-screen');
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+    return function cleanup() {
+      document.body.classList.remove('register-page');
+      document.body.classList.remove('full-screen');
+    };
+  });
   if (isAuthenticated) {
     return <Redirect to="/" />;
   }
   return (
-    <div className="col-md-6 m-auto">
-      <div className="card card-body mt-5">
-        <h2 className="text-center">Register</h2>
-        <form onSubmit={onSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              type="text"
-              className="form-control"
-              name="username"
-              id="username"
-              onChange={(e) => setUsername(e.target.value)}
-              value={username}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              className="form-control"
-              name="email"
-              id="email"
-              onChange={(e) => setEmail(e.target.value)}
-              value={email}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              className="form-control"
-              name="password"
-              id="password"
-              onChange={(e) => setPassword(e.target.value)}
-              value={password}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password2">Confirm Password</label>
-            <input
-              type="password"
-              className="form-control"
-              name="password2"
-              id="password2"
-              onChange={(e) => setPassword2(e.target.value)}
-              value={password2}
-            />
-          </div>
-          <div className="form-group">
-            <button type="submit" className="btn btn-primary">
-              Register
-            </button>
-          </div>
-          <p>
-            Already have an account? <Link to="/login">Login</Link>
-          </p>
-        </form>
+    <div className="wrapper register-page">
+      <div
+        className="page-header"
+        style={{
+          backgroundImage: 'url(' + require('../../assets/img/sections/soroush-karimi.jpg') + ')',
+        }}
+      >
+        <div className="filter" />
+        <Container>
+          <Row>
+            <Col className="ml-auto" lg="6" md="6" sm="7" xs="12">
+              <div className="info info-horizontal">
+                <div className="icon">
+                  <i className="fa fa-umbrella" />
+                </div>
+                <div className="description">
+                  <h3>We've got you covered</h3>
+                  <p>
+                    Larger, yet dramatically thinner. More powerful, but remarkably power efficient.
+                    Everything you need in a single case.
+                  </p>
+                </div>
+              </div>
+              <div className="info info-horizontal">
+                <div className="icon">
+                  <i className="fa fa-map-signs" />
+                </div>
+                <div className="description">
+                  <h3>Clear Directions</h3>
+                  <p>
+                    Efficiently unleash cross-media information without cross-media value. Quickly
+                    maximize timely deliverables for real-time schemas.
+                  </p>
+                </div>
+              </div>
+              <div className="info info-horizontal">
+                <div className="icon">
+                  <i className="fa fa-user-secret" />
+                </div>
+                <div className="description">
+                  <h3>We value your privacy</h3>
+                  <p>
+                    Completely synergize resource taxing relationships via premier niche markets.
+                  </p>
+                </div>
+              </div>
+            </Col>
+            <Col className="mr-auto" lg="6" md="6" sm="5" xs="12">
+              <LoadingMask>
+                <Card className="card-register">
+                  <CardTitle className="text-center" tag="h3">
+                    Register
+                  </CardTitle>
+                  <div className="social">
+                    <Button className="btn-just-icon mr-1" color="facebook">
+                      <i className="fa fa-facebook" />
+                    </Button>
+                    <Button className="btn-just-icon mr-1" color="google">
+                      <i className="fa fa-google" />
+                    </Button>
+                    <Button className="btn-just-icon" color="twitter">
+                      <i className="fa fa-twitter" />
+                    </Button>
+                  </div>
+                  <div className="division">
+                    <div className="line l" />
+                    <span>or</span>
+                    <div className="line r" />
+                  </div>
+                  <Form className="register-form" onSubmit={onSubmit}>
+                    <Input
+                      placeholder="Username"
+                      type="text"
+                      onChange={(e) => setUsername(e.target.value)}
+                      value={username}
+                    />
+                    <Input
+                      placeholder="Email"
+                      type="text"
+                      onChange={(e) => setEmail(e.target.value)}
+                      value={email}
+                    />
+                    <Input
+                      placeholder="Password"
+                      type="password"
+                      onChange={(e) => setPassword(e.target.value)}
+                      value={password}
+                    />
+                    <Input
+                      placeholder="Confirm Password"
+                      type="password"
+                      onChange={(e) => setPassword2(e.target.value)}
+                      value={password2}
+                    />
+                    <Button block className="btn-round" color="default">
+                      Register
+                    </Button>
+                  </Form>
+                  <div className="login">
+                    <p>
+                      Already have an account? <Link to="/login"> Log in</Link>.
+                    </p>
+                  </div>
+                </Card>
+              </LoadingMask>
+            </Col>
+          </Row>
+        </Container>
+        <div className="demo-footer text-center">
+          <h6>© {new Date().getFullYear()} - Calisthenics For A Year</h6>
+        </div>
       </div>
     </div>
   );
