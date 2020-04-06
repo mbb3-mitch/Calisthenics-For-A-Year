@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Link, Redirect } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { login } from '../../actions/auth';
 import { Button, Card, CardTitle, Col, Container, Form, Input, Row } from 'reactstrap';
+import { login } from '../../actions/auth';
 
 function Login() {
   const [username, setUsername] = useState('');
