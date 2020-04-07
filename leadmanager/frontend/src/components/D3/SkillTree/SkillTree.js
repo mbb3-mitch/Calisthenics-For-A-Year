@@ -6,16 +6,17 @@ import SkillTreeModal from './SkillTreeModal';
 function SkillTree(props) {
   const { data } = props;
 
-  const [notice, setNotice] = React.useState(true);
-  const [modalData, setModalData] = React.useState(data.hpull.children[0]);
+  const [notice, setNotice] = React.useState(false);
+  const [modalData, setModalData] = React.useState({});
   const [updateD3, setUpdateD3] = React.useState(true);
   const [width, setWidth] = React.useState(1000);
 
-  let { newNodeID, svg, tree, rootNode } = {
+  let { newNodeID, svg, tree, rootNode, category } = {
     newNodeID: 0,
     svg: null,
     tree: null,
     rootNode: null,
+    category: '',
   };
 
   const d3Container = useRef(null);
@@ -106,8 +107,11 @@ function SkillTree(props) {
 
   function updateNodes(nodesData, source) {
     // Normalize for fixed-depth.
-    nodesData.forEach((d) => {
-      d.y = d.depth * 80;
+    nodesData.forEach((node) => {
+      node.y = node.depth * 80;
+      if (category) {
+        node.data.catagory = category;
+      }
     });
 
     // ****************** Nodes section ***************************
@@ -233,17 +237,19 @@ function SkillTree(props) {
     update(rootNode);
   }
 
-
   function onNodeClick(node) {
     if (node.data.root) {
       return;
     }
     if (node.data.pathRoot) {
+      category = node.data.name;
       updateRoot(data[node.data.dataPath]);
       return;
     }
-    setNotice(true);
+
+    node.data.category = category;
     setModalData(node.data);
+    setNotice(true);
   }
 
   useEffect(() => {

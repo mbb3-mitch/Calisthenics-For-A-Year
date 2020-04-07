@@ -79,9 +79,6 @@
 }
 
 .skill-info-section {
-  .nav-tabs-navigation:last-child .nav-stacked {
-    border: none;
-  }
   .skill-info-link.nav-link {
     .link-inner {
       padding: 5px 10px;
@@ -132,5 +129,12 @@
     &:hover {
       color: darken($info-color, 30%);
     }
+  }
+}
+
+.react-tagsinput .react-tagsinput-tag {
+  &.disabled:hover {
+    padding: 4px 8px 3px 0.8em;
+    cursor: default;
   }
 }

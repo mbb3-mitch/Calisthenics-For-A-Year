@@ -76,7 +76,7 @@ export default {
           'Shoulder injury',
           'Elbow injury',
         ],
-        videoURL: '',
+        videoURL: 'https://www.youtube.com/embed/mNBYfyEbCeA',
         children: [
           {
             name: 'Skin the Cat',

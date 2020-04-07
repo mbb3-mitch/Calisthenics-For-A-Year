@@ -21,14 +21,16 @@ import TagsInput from 'react-tagsinput';
 import Form from 'reactstrap/es/Form';
 
 function SkillForm(props = {}) {
+  const { data } = props;
   const {
     description = '',
     difficulty = '',
+    category = '',
     musclesUsed = [],
     associatedInjuries = [],
     otherNames = [],
     videoURL = '',
-  } = props.data;
+  } = data;
   const [_description, setDescription] = React.useState(description);
   const [_musclesUsed, setMusclesUsed] = React.useState(musclesUsed);
   const [_associatedInjuries, setAssociatedInjuries] = React.useState(associatedInjuries);
@@ -36,6 +38,7 @@ function SkillForm(props = {}) {
   const [_videoURL, setVideoURL] = React.useState(videoURL);
   const [_imageFile, setImageFile] = React.useState(null);
   const _difficulty = difficulty ? [difficulty] : [];
+  const _category = category ? [category] : [];
   const onSubmit = (e) => {
     e.preventDefault();
     console.log(
@@ -89,20 +92,41 @@ function SkillForm(props = {}) {
                 value={_description}
               />
             </FormGroup>
-            <h6>Difficulty</h6>
-            <div id="difficulty-input">
-              <TagsInput
-                onlyUnique
-                addOnBlur
-                addOnPaste
-                tagProps={{
-                  className: 'react-tagsinput-tag badge-info',
-                }}
-                disabled
-                inputProps={{ placeholder: '' }}
-                value={_difficulty}
-              />
-            </div>
+            <Row>
+              <Col>
+                <h6>Category</h6>
+                <div id="category-input">
+                  <TagsInput
+                    onlyUnique
+                    addOnBlur
+                    addOnPaste
+                    tagProps={{
+                      className: 'react-tagsinput-tag badge-info disabled',
+                    }}
+                    disabled
+                    inputProps={{ placeholder: '' }}
+                    value={_category}
+                  />
+                </div>
+              </Col>
+              <Col>
+                <h6>Difficulty</h6>
+                <div id="difficulty-input">
+                  <TagsInput
+                    onlyUnique
+                    addOnBlur
+                    addOnPaste
+                    tagProps={{
+                      className: 'react-tagsinput-tag badge-info disabled',
+                    }}
+                    disabled
+                    inputProps={{ placeholder: '' }}
+                    value={_difficulty}
+                  />
+                </div>
+              </Col>
+            </Row>
+
             <h6>Muscles Used</h6>
             <div id="musclesUsed-input">
               <TagsInput
@@ -117,7 +141,7 @@ function SkillForm(props = {}) {
                 value={_musclesUsed}
               />
             </div>
-            <h6>Associated Injuries</h6>
+            <h6>Related Injuries</h6>
             <div id="associated-injuries-input">
               <TagsInput
                 onlyUnique

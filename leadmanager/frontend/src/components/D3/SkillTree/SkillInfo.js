@@ -1,8 +1,10 @@
 import React from 'react';
 import { Col, Nav, NavItem, NavLink, Row, TabContent, TabPane } from 'reactstrap';
+import TagsInput from 'react-tagsinput';
 import LoadingMask from '../../common/LoadingMask';
 
 function SkillInfo(props = {}) {
+  const { data } = props;
   const {
     description = '',
     difficulty = '',
@@ -10,28 +12,36 @@ function SkillInfo(props = {}) {
     associatedInjuries = [],
     otherNames = [],
     videoURL = '',
-  } = props.data;
+    category = '',
+  } = data;
+  const _difficulty = difficulty ? [difficulty] : [];
+  const _category = category ? [category] : [];
   const [vTabs, setVTabs] = React.useState(1);
   const [loading, setLoading] = React.useState(true);
   const navLinkClass = (index) => `skill-info-link ${vTabs === index ? 'active' : ''}`;
   return (
     <Row className="skill-info-section">
-      <LoadingMask loading={loading}>
-        <iframe
-          className="ml-auto mr-auto mb-2 rounded"
-          title="modal-video"
-          width="560"
-          height="315"
-          src="https://www.youtube.com/embed/mNBYfyEbCeA"
-          onLoad={() => setLoading(false)}
-          frameBorder="0"
-          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      </LoadingMask>
-      <Col className="my-auto skill-info">
+      <Col xl="6" lg="12">
+        <LoadingMask loading={loading}>
+          <div className="embed-responsive embed-responsive-16by9">
+            <iframe
+              className="embed-responsive-item ml-auto mr-auto mb-2 rounded"
+              title="modal-video"
+              width="560"
+              height="315"
+              src={videoURL}
+              onLoad={() => setLoading(false)}
+              frameBorder="0"
+              allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          </div>
+        </LoadingMask>
+      </Col>
+
+      <Col xl="6" lg="12" className=" skill-info my-auto pt-4 ">
         <Row>
-          <Col md="4" sm="4" xs="6" className="my-auto">
+          <Col md="5" sm="6" xs="6" className="my-auto">
             <div className="nav-tabs-navigation">
               <div className="nav-tabs-wrapper">
                 <Nav className="flex-column nav-stacked" role="tablist" tabs>
@@ -42,7 +52,7 @@ function SkillInfo(props = {}) {
                         setVTabs(1);
                       }}
                     >
-                      <span className="link-inner rounded-pill">Info</span>
+                      <span className="link-inner  small rounded-pill">Info</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -52,7 +62,7 @@ function SkillInfo(props = {}) {
                         setVTabs(2);
                       }}
                     >
-                      <span className="link-inner rounded-pill">Description</span>
+                      <span className="link-inner  small rounded-pill">Description</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -62,7 +72,7 @@ function SkillInfo(props = {}) {
                         setVTabs(3);
                       }}
                     >
-                      <span className="link-inner rounded-pill">Concept</span>
+                      <span className="link-inner  small rounded-pill">Muscles Used</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -72,67 +82,102 @@ function SkillInfo(props = {}) {
                         setVTabs(4);
                       }}
                     >
-                      <span className="link-inner rounded-pill">Support</span>
-                    </NavLink>
-                  </NavItem>
-                  <NavItem>
-                    <NavLink
-                      className={navLinkClass(5)}
-                      onClick={() => {
-                        setVTabs(5);
-                      }}
-                    >
-                      <span className="link-inner rounded-pill">Extra</span>
+                      <span className="link-inner  small rounded-pill">Related Injuries</span>
                     </NavLink>
                   </NavItem>
                 </Nav>
               </div>
             </div>
           </Col>
-          <Col md="8" sm="8" xs="6" className="my-auto">
+          <Col md="7" sm="6" xs="6" className="pt-4">
             {/* Tab panes */}
             <TabContent activeTab={`vTabs${vTabs}`}>
               <TabPane tabId="vTabs1">
-                <p>
-                  Larger, yet dramatically thinner. More powerful, but remarkably power efficient.
-                  With a smooth metal surface that seamlessly meets the new Retina HD display.
-                </p>
-                <p>
-                  It’s one continuous form where hardware and software function in perfect unison,
-                  creating a new generation of phone that's better by any measure.
-                </p>
+                <Row>
+                  <Col>
+                    <h6>Category</h6>
+                    <div id="category-input">
+                      <TagsInput
+                        onlyUnique
+                        addOnBlur
+                        addOnPaste
+                        tagProps={{
+                          className: 'react-tagsinput-tag badge-info disabled',
+                        }}
+                        disabled
+                        inputProps={{ placeholder: '' }}
+                        value={_category}
+                      />
+                    </div>
+                  </Col>
+                  <Col>
+                    <h6>Difficulty</h6>
+                    <div id="difficulty-input">
+                      <TagsInput
+                        onlyUnique
+                        addOnBlur
+                        addOnPaste
+                        tagProps={{
+                          className: 'react-tagsinput-tag badge-info disabled',
+                        }}
+                        disabled
+                        inputProps={{ placeholder: '' }}
+                        value={_difficulty}
+                      />
+                    </div>
+                  </Col>
+                </Row>
+                <h6>Other names</h6>
+                <div id="other-names-input">
+                  <TagsInput
+                    placeholder="Add an alias"
+                    onlyUnique
+                    addOnBlur
+                    addOnPaste
+                    tagProps={{
+                      className: 'react-tagsinput-tag badge-warning disabled',
+                    }}
+                    inputProps={{ placeholder: '' }}
+                    value={otherNames}
+                    disabled
+                  />
+                </div>
               </TabPane>
               <TabPane tabId="vTabs2">
-                <p>
-                  The first thing you notice when you hold the phone is how great it feels in your
-                  hand. The cover glass curves down around the sides to meet the anodized aluminum
-                  enclosure in a remarkable, simplified design.
-                </p>
-                <p>
-                  There are no distinct edges. No gaps. Just a smooth, seamless bond of metal and
-                  glass that feels like one continuous surface.
-                </p>
+                <p>{description}</p>
               </TabPane>
               <TabPane tabId="vTabs3">
-                <p>
-                  It’s one continuous form where hardware and software function in perfect unison,
-                  creating a new generation of phone that's better by any measure.
-                </p>
-                <p>
-                  Larger, yet dramatically thinner. More powerful, but remarkably power efficient.
-                  With a smooth metal surface that seamlessly meets the new Retina HD display.
-                </p>
+                {' '}
+                <h6>Muscles Used</h6>
+                <div id="musclesUsed-input">
+                  <TagsInput
+                    onlyUnique
+                    addOnBlur
+                    addOnPaste
+                    tagProps={{
+                      className: 'react-tagsinput-tag badge-success disabled',
+                    }}
+                    inputProps={{ placeholder: '' }}
+                    value={musclesUsed}
+                    disabled
+                  />
+                </div>
               </TabPane>
               <TabPane tabId="vTabs4">
-                <p>
-                  From the seamless transition of glass and metal to the streamlined profile, every
-                  detail was carefully considered to enhance your experience. So while its display
-                  is larger, the phone feels just right.
-                </p>
-                <p>
-                  It’s one continuous form where hardware and software function in perfect unison,
-                  creating a new generation of phone that's better by any measure.
-                </p>
+                <h6>Related Injuries</h6>
+                <div id="associated-injuries-input">
+                  <TagsInput
+                    onlyUnique
+                    addOnBlur
+                    addOnPaste
+                    tagProps={{
+                      className: 'react-tagsinput-tag badge-danger disabled',
+                    }}
+                    inputProps={{ placeholder: '' }}
+                    value={associatedInjuries}
+                    disabled
+                  />
+                </div>
               </TabPane>
               <TabPane tabId="vTabs5">
                 <p>
