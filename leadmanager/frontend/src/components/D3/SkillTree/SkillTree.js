@@ -5,7 +5,7 @@ import SkillTreeModal from './SkillTreeModal';
 /* Component */
 function SkillTree(props) {
   const [notice, setNotice] = React.useState(true);
-  const [modalData, setModalData] = React.useState({});
+  const [modalData, setModalData] = React.useState({name: 'Skill Name'});
   const [updateD3, setUpdateD3] = React.useState(true);
   const [width, setWidth] = React.useState(1000);
 

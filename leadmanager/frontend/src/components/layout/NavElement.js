@@ -21,121 +21,8 @@ function NavElement() {
   const { isAuthenticated, user } = auth;
 
   const authLinks = (
+
     <>
-      <UncontrolledDropdown nav inNavbar>
-        <DropdownToggle className="btn-just-icon" color="warning" data-toggle="dropdown">
-          <i className="nc-icon nc-sound-wave" />
-        </DropdownToggle>
-        <DropdownMenu className="dropdown-notification" tag="ul" right>
-          <li className="no-notification">You're all clear!</li>
-        </DropdownMenu>
-      </UncontrolledDropdown>
-      <UncontrolledDropdown nav inNavbar>
-        <DropdownToggle className="btn-just-icon" color="default" data-toggle="dropdown">
-          <i className="nc-icon nc-email-85" />
-          <Badge className="notification-bubble" color="info" pill>
-            2
-          </Badge>
-        </DropdownToggle>
-        <DropdownMenu className="dropdown-wide dropdown-notification" tag="ul" right>
-          <DropdownItem header>You have 7 unread notifications</DropdownItem>
-          <li>
-            <ul className="dropdown-notification-list scroll-area">
-              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
-                <div className="notification-text">
-                  <Badge color="success" pill>
-                    <i className="nc-icon nc-chat-33" />
-                  </Badge>
-                  <span className="message">
-                    <b>Patrick</b>
-                    mentioned you in a comment.
-                  </span>
-                  <br />
-                  <span className="time">20min ago</span>
-                  <Button className="btn-just-icon read-notification btn-round" color="default">
-                    <i className="nc-icon nc-check-2" />
-                  </Button>
-                </div>
-              </a>
-              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
-                <div className="notification-text">
-                  <Badge color="info" pill>
-                    <i className="nc-icon nc-alert-circle-i" />
-                  </Badge>
-                  <span className="message">Our privacy policy changed!</span>
-                  <br />
-                  <span className="time">1day ago</span>
-                </div>
-              </a>
-              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
-                <div className="notification-text">
-                  <Badge color="warning" pill>
-                    <i className="nc-icon nc-ambulance" />
-                  </Badge>
-                  <span className="message">Please confirm your email address.</span>
-                  <br />
-                  <span className="time">2days ago</span>
-                </div>
-              </a>
-              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
-                <div className="notification-text">
-                  <Badge color="primary" pill>
-                    <i className="nc-icon nc-paper" />
-                  </Badge>
-                  <span className="message">Have you thought about marketing?</span>
-                  <br />
-                  <span className="time">3days ago</span>
-                </div>
-              </a>
-            </ul>
-          </li>
-          {/* end scroll area */}
-          <li className="dropdown-footer">
-            <ul className="dropdown-footer-menu">
-              <li>
-                <a href="#pablo" onClick={(e) => e.preventDefault()}>
-                  Mark all as read
-                </a>
-              </li>
-            </ul>
-          </li>
-        </DropdownMenu>
-      </UncontrolledDropdown>
-      <UncontrolledDropdown nav inNavbar>
-        <DropdownToggle data-toggle="dropdown" height="30" width="30" tag={NavLink}>
-          <div className="profile-photo-small">
-            <img
-              alt="..."
-              className="img-circle img-responsive img-no-padding"
-              src={require('../../assets/img/faces/joe-gardner-2.jpg')}
-            />
-          </div>
-        </DropdownToggle>
-        <DropdownMenu className="dropdown-info" right>
-          <DropdownItem href="/profile-page">Me</DropdownItem>
-          <DropdownItem href="/settings">Settings</DropdownItem>
-          <DropdownItem divider />
-          <DropdownItem onClick={() => dispatch(logout(user))}>Sign out</DropdownItem>
-        </DropdownMenu>
-      </UncontrolledDropdown>
-    </>
-  );
-
-  const guestLinks = (
-    <NavItem>
-      <Button
-        className="btn-round"
-        color="danger"
-        href="https://www.creative-tim.com/product/paper-kit-pro-react?ref=pkpr-danger-navbar"
-        target="_blank"
-      >
-        <i className="nc-icon nc-cart-simple" /> Buy Now
-      </Button>
-    </NavItem>
-  );
-
-  return (
-    <Nav className="ml-auto" navbar>
       <NavItem>
         <NavLink href="/dashboard">Dashboard</NavLink>
       </NavItem>
@@ -264,6 +151,116 @@ function NavElement() {
           </DropdownItem>
         </DropdownMenu>
       </UncontrolledDropdown>
+      <UncontrolledDropdown nav inNavbar>
+        <DropdownToggle className="btn-just-icon" color="warning" data-toggle="dropdown">
+          <i className="nc-icon nc-sound-wave" />
+        </DropdownToggle>
+        <DropdownMenu className="dropdown-notification" tag="ul" right>
+          <li className="no-notification">You're all clear!</li>
+        </DropdownMenu>
+      </UncontrolledDropdown>
+      <UncontrolledDropdown nav inNavbar>
+        <DropdownToggle className="btn-just-icon" color="default" data-toggle="dropdown">
+          <i className="nc-icon nc-email-85" />
+          <Badge className="notification-bubble" color="info" pill>
+            2
+          </Badge>
+        </DropdownToggle>
+        <DropdownMenu className="dropdown-wide dropdown-notification" tag="ul" right>
+          <DropdownItem header>You have 7 unread notifications</DropdownItem>
+          <li>
+            <ul className="dropdown-notification-list scroll-area">
+              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
+                <div className="notification-text">
+                  <Badge color="success" pill>
+                    <i className="nc-icon nc-chat-33" />
+                  </Badge>
+                  <span className="message">
+                    <b>Patrick</b>
+                    mentioned you in a comment.
+                  </span>
+                  <br />
+                  <span className="time">20min ago</span>
+                  <Button className="btn-just-icon read-notification btn-round" color="default">
+                    <i className="nc-icon nc-check-2" />
+                  </Button>
+                </div>
+              </a>
+              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
+                <div className="notification-text">
+                  <Badge color="info" pill>
+                    <i className="nc-icon nc-alert-circle-i" />
+                  </Badge>
+                  <span className="message">Our privacy policy changed!</span>
+                  <br />
+                  <span className="time">1day ago</span>
+                </div>
+              </a>
+              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
+                <div className="notification-text">
+                  <Badge color="warning" pill>
+                    <i className="nc-icon nc-ambulance" />
+                  </Badge>
+                  <span className="message">Please confirm your email address.</span>
+                  <br />
+                  <span className="time">2days ago</span>
+                </div>
+              </a>
+              <a className="notification-item" href="#pablo" onClick={(e) => e.preventDefault()}>
+                <div className="notification-text">
+                  <Badge color="primary" pill>
+                    <i className="nc-icon nc-paper" />
+                  </Badge>
+                  <span className="message">Have you thought about marketing?</span>
+                  <br />
+                  <span className="time">3days ago</span>
+                </div>
+              </a>
+            </ul>
+          </li>
+          {/* end scroll area */}
+          <li className="dropdown-footer">
+            <ul className="dropdown-footer-menu">
+              <li>
+                <a href="#pablo" onClick={(e) => e.preventDefault()}>
+                  Mark all as read
+                </a>
+              </li>
+            </ul>
+          </li>
+        </DropdownMenu>
+      </UncontrolledDropdown>
+      <UncontrolledDropdown nav inNavbar>
+        <DropdownToggle data-toggle="dropdown" height="30" width="30" tag={NavLink}>
+          <div className="profile-photo-small">
+            <img
+              alt="..."
+              className="img-circle img-responsive img-no-padding"
+              src={require('../../assets/img/faces/joe-gardner-2.jpg')}
+            />
+          </div>
+        </DropdownToggle>
+        <DropdownMenu className="dropdown-info" right>
+          <DropdownItem href="/profile-page">Me</DropdownItem>
+          <DropdownItem href="/settings">Settings</DropdownItem>
+          <DropdownItem divider />
+          <DropdownItem onClick={() => dispatch(logout(user))}>Sign out</DropdownItem>
+        </DropdownMenu>
+      </UncontrolledDropdown>
+    </>
+  );
+
+  const guestLinks = (
+    <NavItem>
+      <Button className="btn-round" color="success" href="/login">
+        Login
+      </Button>
+    </NavItem>
+  );
+
+  return (
+    <Nav className="ml-auto" navbar>
+
       {isAuthenticated ? authLinks : guestLinks}
     </Nav>
   );

@@ -1,21 +1,26 @@
 import React from 'react';
 import { Col, Nav, NavItem, NavLink, Row, TabContent, TabPane } from 'reactstrap';
+import LoadingMask from '../../common/LoadingMask';
 
 function SkillInfo() {
   const [vTabs, setVTabs] = React.useState(1);
+  const [loading, setLoading] = React.useState(true);
   const navLinkClass = (index) => (`skill-info-link ${vTabs === index ? 'active': ''}`);
   return (
     <Row className="skill-info-section">
+      <LoadingMask loading={loading}>
       <iframe
-        className="ml-auto mr-auto mb-2"
+        className="ml-auto mr-auto mb-2 rounded"
         title="modal-video"
         width="560"
         height="315"
         src="https://www.youtube.com/embed/mNBYfyEbCeA"
+        onLoad={()=> setLoading(false)}
         frameBorder="0"
         allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
         allowFullScreen
       />
+      </LoadingMask>
       <Col className="my-auto skill-info">
         <Row>
           <Col md="4" sm="4" xs="6" className="my-auto">
@@ -29,7 +34,7 @@ function SkillInfo() {
                         setVTabs(1);
                       }}
                     >
-                      <span className="link-inner">Info</span>
+                      <span className="link-inner rounded-pill">Info</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -39,7 +44,7 @@ function SkillInfo() {
                         setVTabs(2);
                       }}
                     >
-                      <span className="link-inner">Description</span>
+                      <span className="link-inner rounded-pill">Description</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -49,7 +54,7 @@ function SkillInfo() {
                         setVTabs(3);
                       }}
                     >
-                      <span className="link-inner">Concept</span>
+                      <span className="link-inner rounded-pill">Concept</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -59,7 +64,7 @@ function SkillInfo() {
                         setVTabs(4);
                       }}
                     >
-                      <span className="link-inner">Support</span>
+                      <span className="link-inner rounded-pill">Support</span>
                     </NavLink>
                   </NavItem>
                   <NavItem>
@@ -69,7 +74,7 @@ function SkillInfo() {
                         setVTabs(5);
                       }}
                     >
-                      <span className="link-inner">Extra</span>
+                      <span className="link-inner rounded-pill">Extra</span>
                     </NavLink>
                   </NavItem>
                 </Nav>

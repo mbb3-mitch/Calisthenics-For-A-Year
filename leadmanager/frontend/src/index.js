@@ -67,32 +67,32 @@ class App extends Component {
             <>
               <Alerts />
               <Switch>
-                <PrivateRoute exact path="/" component={SkillTree} />
-                <PrivateRoute exact path="/dashboard" component={Dashboard} />
+                <Route exact path="/" component={SkillTree} />
                 <Route exact path="/register" component={Register} />
                 <Route exact path="/login" component={Login} />
-                <Route path="/index" component={Index} />
-                <Route path="/nucleo-icons" component={NucleoIcons} />
-                <Route path="/sections" component={Sections} />
-                <Route path="/presentation" component={Presentation} />
-                <Route path="/about-us" component={AboutUs} />
-                <Route path="/add-product" component={AddProduct} />
-                <Route path="/blog-post" component={BlogPost} />
-                <Route path="/blog-posts" component={BlogPosts} />
-                <Route path="/contact-us" component={ContactUs} />
-                <Route path="/discover" component={Discover} />
-                <Route path="/e-commerce" component={Ecommerce} />
-                <Route path="/error-404" component={Error404} />
-                <Route path="/error-422" component={Error422} />
-                <Route path="/error-500" component={Error500} />
-                <Route path="/landing-page" component={LandingPage} />
-                <Route path="/login-page" component={LoginPage} />
-                <Route path="/product-page" component={ProductPage} />
-                <Route path="/profile-page" component={ProfilePage} />
-                <Route path="/register-page" component={RegisterPage} />
-                <Route path="/search-with-sidebar" component={SearchWithSidebar} />
-                <Route path="/settings" component={Settings} />
-                <Route path="/twitter-redesign" component={TwitterRedesign} />
+                <PrivateRoute exact path="/dashboard" component={Dashboard} />
+                <PrivateRoute path="/index" component={Index} />
+                <PrivateRoute path="/nucleo-icons" component={NucleoIcons} />
+                <PrivateRoute path="/sections" component={Sections} />
+                <PrivateRoute path="/presentation" component={Presentation} />
+                <PrivateRoute path="/about-us" component={AboutUs} />
+                <PrivateRoute path="/add-product" component={AddProduct} />
+                <PrivateRoute path="/blog-post" component={BlogPost} />
+                <PrivateRoute path="/blog-posts" component={BlogPosts} />
+                <PrivateRoute path="/contact-us" component={ContactUs} />
+                <PrivateRoute path="/discover" component={Discover} />
+                <PrivateRoute path="/e-commerce" component={Ecommerce} />
+                <PrivateRoute path="/error-404" component={Error404} />
+                <PrivateRoute path="/error-422" component={Error422} />
+                <PrivateRoute path="/error-500" component={Error500} />
+                <PrivateRoute path="/landing-page" component={LandingPage} />
+                <PrivateRoute path="/login-page" component={LoginPage} />
+                <PrivateRoute path="/product-page" component={ProductPage} />
+                <PrivateRoute path="/profile-page" component={ProfilePage} />
+                <PrivateRoute path="/register-page" component={RegisterPage} />
+                <PrivateRoute path="/search-with-sidebar" component={SearchWithSidebar} />
+                <PrivateRoute path="/settings" component={Settings} />
+                <PrivateRoute path="/twitter-redesign" component={TwitterRedesign} />
                 <Redirect to="/" />
               </Switch>
             </>

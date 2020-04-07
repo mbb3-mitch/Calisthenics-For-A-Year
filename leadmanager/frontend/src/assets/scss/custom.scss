@@ -85,26 +85,52 @@
   .skill-info-link.nav-link {
     .link-inner {
       padding: 5px 10px;
-      border-radius: 10px;
     }
     &:hover {
       color: $success-states-color;
     }
     &.active {
-     .link-inner{ background-color: $success-color; }
+      .link-inner {
+        background-color: $success-color;
+      }
       color: #fff;
       &:before,
       &:after {
         content: none;
       }
       &:hover {
-       .link-inner{ background-color: $success-states-color;}
+        .link-inner {
+          background-color: $success-states-color;
+        }
         color: #fff;
         &:before,
         &:after {
           content: none;
         }
       }
+    }
+  }
+}
+
+.skill-tree-modal {
+  .close {
+    color: $danger-color;
+  }
+  .settings {
+    float: right;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: $info-color;
+    text-shadow: 0 1px 0 #fff;
+    opacity: 0.5;
+    background-color: transparent;
+    border: none;
+    &:focus {
+      outline: none;
+    }
+    &:hover {
+      color: darken($info-color, 30%);
     }
   }
 }
