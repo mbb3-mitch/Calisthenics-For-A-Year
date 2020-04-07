@@ -33,7 +33,7 @@ function SkillTreeModal(props) {
         <h2 className="title mb-0">{data.name}</h2>
       </div>
       <div className="modal-body">
-        {edit ? <SkillForm data={data} /> : <SkillInfo data={data} />} <hr /> <SkillForm data={data} />
+        {edit ? <SkillForm data={data} /> : <SkillInfo data={data} />}
       </div>
       <div className="modal-footer">
         <Button className="btn-link" color="primary" type="button" onClick={() => toggle(false)}>

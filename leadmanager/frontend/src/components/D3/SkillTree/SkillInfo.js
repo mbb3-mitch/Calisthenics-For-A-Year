@@ -144,10 +144,10 @@ function SkillInfo(props = {}) {
                 </div>
               </TabPane>
               <TabPane tabId="vTabs2">
+                <h6>Description</h6>
                 <p>{description}</p>
               </TabPane>
               <TabPane tabId="vTabs3">
-                {' '}
                 <h6>Muscles Used</h6>
                 <div id="musclesUsed-input">
                   <TagsInput
