@@ -55,6 +55,28 @@ export default {
       {
         name: 'German Hang',
         difficulty: 'beginner',
+        description: 'An example description for the skill template',
+        otherNames: ['Alias 1', ' Alias 2'],
+        musclesUsed: [
+          'Biceps',
+          'Bicep femoris',
+          'Deltoid',
+          'Gluteus maximus',
+          'Latissimus dorsi',
+          'Soleus',
+          'Supraspinatus',
+          'Trapezius',
+          'Tibials anterior',
+          'Lateralis',
+          'Wrist extensors',
+        ],
+        associatedInjuries: [
+          'Torn ligaments/ tendons in arms',
+          'Wrist injury',
+          'Shoulder injury',
+          'Elbow injury',
+        ],
+        videoURL: '',
         children: [
           {
             name: 'Skin the Cat',

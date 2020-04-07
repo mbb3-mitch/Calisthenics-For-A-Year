@@ -2,24 +2,32 @@ import React from 'react';
 import { Col, Nav, NavItem, NavLink, Row, TabContent, TabPane } from 'reactstrap';
 import LoadingMask from '../../common/LoadingMask';
 
-function SkillInfo() {
+function SkillInfo(props = {}) {
+  const {
+    description = '',
+    difficulty = '',
+    musclesUsed = [],
+    associatedInjuries = [],
+    otherNames = [],
+    videoURL = '',
+  } = props.data;
   const [vTabs, setVTabs] = React.useState(1);
   const [loading, setLoading] = React.useState(true);
-  const navLinkClass = (index) => (`skill-info-link ${vTabs === index ? 'active': ''}`);
+  const navLinkClass = (index) => `skill-info-link ${vTabs === index ? 'active' : ''}`;
   return (
     <Row className="skill-info-section">
       <LoadingMask loading={loading}>
-      <iframe
-        className="ml-auto mr-auto mb-2 rounded"
-        title="modal-video"
-        width="560"
-        height="315"
-        src="https://www.youtube.com/embed/mNBYfyEbCeA"
-        onLoad={()=> setLoading(false)}
-        frameBorder="0"
-        allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-        allowFullScreen
-      />
+        <iframe
+          className="ml-auto mr-auto mb-2 rounded"
+          title="modal-video"
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/mNBYfyEbCeA"
+          onLoad={() => setLoading(false)}
+          frameBorder="0"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
       </LoadingMask>
       <Col className="my-auto skill-info">
         <Row>
@@ -83,7 +91,7 @@ function SkillInfo() {
           </Col>
           <Col md="8" sm="8" xs="6" className="my-auto">
             {/* Tab panes */}
-            <TabContent activeTab={`vTabs${  vTabs}`}>
+            <TabContent activeTab={`vTabs${vTabs}`}>
               <TabPane tabId="vTabs1">
                 <p>
                   Larger, yet dramatically thinner. More powerful, but remarkably power efficient.

@@ -18,43 +18,61 @@ import {
 } from 'reactstrap';
 import ImageUpload from '../../CustomUpload/ImageUpload';
 import TagsInput from 'react-tagsinput';
+import Form from 'reactstrap/es/Form';
 
-function SkillForm() {
-  const [musclesUsed, setMusclesUsed] = React.useState([
-    'Biceps',
-    'Bicep femoris',
-    'Deltoid',
-    'Gluteus maximus',
-    'Latissimus dorsi',
-    'Soleus',
-    'Supraspinatus',
-    'Trapezius',
-    'Tibials anterior',
-    'Lateralis',
-    'Wrist extensors',
-  ]);
-  const [associatedInjuries, setAssociatedInjuries] = React.useState([
-    'Torn ligaments/ tendons in arms',
-    'Wrist injury',
-    'Shoulder injury',
-    'Elbow injury',
-  ]);
-  const [otherNames, setOtherNames] = React.useState(['Alias 1', ' Alias 2']);
+function SkillForm(props = {}) {
+  const {
+    description = '',
+    difficulty = '',
+    musclesUsed = [],
+    associatedInjuries = [],
+    otherNames = [],
+    videoURL = '',
+  } = props.data;
+  const [_description, setDescription] = React.useState(description);
+  const [_musclesUsed, setMusclesUsed] = React.useState(musclesUsed);
+  const [_associatedInjuries, setAssociatedInjuries] = React.useState(associatedInjuries);
+  const [_otherNames, setOtherNames] = React.useState(otherNames);
+  const [_videoURL, setVideoURL] = React.useState(videoURL);
+  const [_imageFile, setImageFile] = React.useState(null);
+  const _difficulty = difficulty ? [difficulty] : [];
+  const onSubmit = (e) => {
+    e.preventDefault();
+    console.log(
+      JSON.stringify({
+        _description,
+        _musclesUsed,
+        _associatedInjuries,
+        _otherNames,
+        _videoURL,
+        _imageFile,
+      }),
+    );
+  };
   return (
     <Row className="skill-info-form">
-      <div>
+      <Form onSubmit={onSubmit}>
         <Row>
           <Col md="5" sm="5">
             <h6>&nbsp;</h6>
-            <ImageUpload />
+            <ImageUpload
+              imageFile={_imageFile}
+              onChange={(file) => {
+                setImageFile(file);
+              }}
+            />
             <FormGroup>
-              <h6>
+              <h6 title="Must be https:// protocol">
                 Video URL <span className="icon-danger">*</span>
               </h6>
               <Input
                 className="border-input"
                 placeholder="https://example.com/?video=abc123"
                 type="text"
+                /* eslint-disable-next-line max-len */
+                pattern="https:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"
+                onChange={(e) => setVideoURL(e.target.value)}
+                value={_videoURL}
               />
             </FormGroup>
           </Col>
@@ -64,55 +82,69 @@ function SkillForm() {
               <Input
                 className="textarea-limited"
                 maxLength="400"
-                placeholder="This is a textarea limited to 150 characters."
+                placeholder="Describe the skill"
                 rows="3"
                 type="textarea"
+                onChange={(e) => setDescription(e.target.value)}
+                value={_description}
               />
-              <h5>
-                <small>
-                  <span className="pull-right" id="textarea-limited-message">
-                    150 characters left
-                  </span>
-                </small>
-              </h5>
             </FormGroup>
-
-            <h6>Muscles Used</h6>
-            <div id="musclesUsed">
+            <h6>Difficulty</h6>
+            <div id="difficulty-input">
               <TagsInput
                 onlyUnique
+                addOnBlur
+                addOnPaste
+                tagProps={{
+                  className: 'react-tagsinput-tag badge-info',
+                }}
+                disabled
+                inputProps={{ placeholder: '' }}
+                value={_difficulty}
+              />
+            </div>
+            <h6>Muscles Used</h6>
+            <div id="musclesUsed-input">
+              <TagsInput
+                onlyUnique
+                addOnBlur
+                addOnPaste
                 onChange={(value) => setMusclesUsed(value)}
                 tagProps={{
                   className: 'react-tagsinput-tag badge-success',
                 }}
                 inputProps={{ placeholder: 'Add muscle' }}
-                value={musclesUsed}
+                value={_musclesUsed}
               />
             </div>
             <h6>Associated Injuries</h6>
-            <div id="associated-injuries">
+            <div id="associated-injuries-input">
               <TagsInput
                 onlyUnique
+                addOnBlur
+                addOnPaste
                 onChange={(value) => setAssociatedInjuries(value)}
                 tagProps={{
                   className: 'react-tagsinput-tag badge-danger',
                   placeholder: 'Add an injury',
                 }}
                 inputProps={{ placeholder: 'Add injury' }}
-                value={associatedInjuries}
+                value={_associatedInjuries}
               />
             </div>
             <h6>Other names</h6>
-            <div id="other-names">
+            <div id="other-names-input">
               <TagsInput
                 placeholder="Add an alias"
                 onlyUnique
+                addOnBlur
+                addOnPaste
                 onChange={(value) => setOtherNames(value)}
                 tagProps={{
-                  className: 'react-tagsinput-tag badge-success',
+                  className: 'react-tagsinput-tag badge-warning',
                 }}
                 inputProps={{ placeholder: 'Add alias' }}
-                value={otherNames}
+                value={_otherNames}
               />
             </div>
           </Col>
@@ -134,7 +166,7 @@ function SkillForm() {
             </Button>
           </Col>
         </Row>
-      </div>
+      </Form>
     </Row>
   );
 }

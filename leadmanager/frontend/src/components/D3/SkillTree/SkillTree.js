@@ -4,8 +4,10 @@ import SkillTreeModal from './SkillTreeModal';
 
 /* Component */
 function SkillTree(props) {
+  const { data } = props;
+
   const [notice, setNotice] = React.useState(true);
-  const [modalData, setModalData] = React.useState({name: 'Skill Name'});
+  const [modalData, setModalData] = React.useState(data.hpull.children[0]);
   const [updateD3, setUpdateD3] = React.useState(true);
   const [width, setWidth] = React.useState(1000);
 
@@ -231,7 +233,6 @@ function SkillTree(props) {
     update(rootNode);
   }
 
-  const { data } = props;
 
   function onNodeClick(node) {
     if (node.data.root) {
