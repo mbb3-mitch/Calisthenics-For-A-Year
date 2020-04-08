@@ -1,42 +1,34 @@
-import React, { Component, Fragment } from 'react';
+import React, { useEffect } from 'react';
 import { withAlert } from 'react-alert';
-import { connect } from 'react-redux';
-import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
+import _ from 'lodash';
 
-export class Alerts extends Component {
-  static propTypes = {
-    error: PropTypes.object.isRequired,
-    message: PropTypes.object.isRequired,
-  };
+const excludedErrorMessages = ['detail'];
 
-  componentDidUpdate(prevProps) {
-    const { error, alert, message } = this.props;
-    if (error !== prevProps.error) {
-      if (error.msg.name) alert.error(`Name: ${error.msg.name.join()}`);
-      if (error.msg.email) alert.error(`Email: ${error.msg.email.join()}`);
-      if (error.msg.message) alert.error(`Message: ${error.msg.message.join()}`);
-      if (error.msg.username) alert.error(`Username: ${error.msg.username.join()}`);
-      if (error.msg.email) alert.error(`Email: ${error.msg.email.join()}`);
-      if (error.msg.password) alert.error(`Password: ${error.msg.password.join()}`);
-      if (error.msg.password2) alert.error(`Confirm Password: ${error.msg.password2.join()}`);
-      if (error.msg.non_field_errors) alert.error(error.msg.non_field_errors.join());
-    }
+function Alerts(props) {
+  const { alert } = props;
+  const messages = useSelector((state) => state.messages);
+  const errors = useSelector((state) => state.errors);
 
-    if (message !== prevProps.message) {
-      if (message.deleteLead) alert.success(message.deleteLead);
-      if (message.addLead) alert.success(message.addLead);
-      if (message.passwordNotMatch) alert.error(message.passwordNotMatch);
-    }
-  }
+  useEffect(() => {
+    const errorMsgs = [];
+    _.each(_.get(errors, 'msg'), (msg, key) => {
+      if (!_.includes(excludedErrorMessages, key)) {
+        if (_.isString(msg)) {
+          msg = [msg];
+        }
+        errorMsgs.push(`${key}: ${msg.join(', ')}`);
+      }
+    });
+    if (!_.isEmpty(errorMsgs)) _.each(errorMsgs, (msg) => alert.error(msg));
+  }, [errors]);
+  useEffect(() => {
+    if (messages.deleteLead) alert.success(messages.deleteLead);
+    if (messages.addLead) alert.success(messages.addLead);
+    if (messages.passwordNotMatch) alert.errors(messages.passwordNotMatch);
+  }, [messages]);
 
-  render() {
-    return <Fragment />;
-  }
+  return <></>;
 }
 
-const mapStateToProps = (state) => ({
-  error: state.errors,
-  message: state.messages,
-});
-
-export default connect(mapStateToProps)(withAlert()(Alerts));
+export default withAlert()(Alerts);
