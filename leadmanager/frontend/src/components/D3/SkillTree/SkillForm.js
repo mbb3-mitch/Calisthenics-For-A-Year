@@ -21,7 +21,7 @@ import TagsInput from 'react-tagsinput';
 import Form from 'reactstrap/es/Form';
 
 function SkillForm(props = {}) {
-  const { data } = props;
+  const { data = {} } = props;
   const {
     description = '',
     difficulty = '',
