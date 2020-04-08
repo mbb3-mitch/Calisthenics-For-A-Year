@@ -2,19 +2,9 @@ import React from 'react';
 import {
   Button,
   Col,
-  Container,
   FormGroup,
   Input,
-  InputGroup,
-  InputGroupAddon,
-  InputGroupText,
-  Label,
-  Nav,
-  NavItem,
-  NavLink,
   Row,
-  TabContent,
-  TabPane,
 } from 'reactstrap';
 import ImageUpload from '../../CustomUpload/ImageUpload';
 import TagsInput from 'react-tagsinput';

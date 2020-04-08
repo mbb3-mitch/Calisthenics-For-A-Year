@@ -1,4 +1,5 @@
 import { combineReducers } from 'redux';
+import skills from './skills';
 import leads from './leads';
 import errors from './errors';
 import messages from './messages';
@@ -9,4 +10,5 @@ export default combineReducers({
   errors,
   messages,
   auth,
+  skills,
 });
