@@ -23,6 +23,7 @@
     "react/prop-types": ["warn"],
     "no-return-assign": ["off"],
     "no-underscore-dangle": ["off"],
+    "no-param-reassign": ["off"],
     "jsx-a11y/label-has-associated-control": [
       0,
       {
