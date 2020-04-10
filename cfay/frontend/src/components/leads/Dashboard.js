@@ -16,8 +16,9 @@ export default function Dashboard() {
           </Col>
         </Row>
         <Row>
-          {' '}
-          <Skills />
+          <Col>
+            <Skills />
+          </Col>
         </Row>
       </div>
     </>
