@@ -13,7 +13,8 @@ class SkillSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Skill
-        fields = ('skillID',
+        fields = ('id',
+                  'skillID',
                   'name',
                   'difficulty',
                   'category',
