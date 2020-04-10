@@ -23,8 +23,8 @@ function Alerts(props) {
     if (!_.isEmpty(errorMsgs)) _.each(errorMsgs, (msg) => alert.error(msg));
   }, [errors]);
   useEffect(() => {
-    if (messages.deleteLead) alert.success(messages.deleteLead);
-    if (messages.addLead) alert.success(messages.addLead);
+    if (messages.deleteSkill) alert.success(messages.deleteSkill);
+    if (messages.addSkill) alert.success(messages.addSkill);
     if (messages.passwordNotMatch) alert.errors(messages.passwordNotMatch);
   }, [messages]);
 

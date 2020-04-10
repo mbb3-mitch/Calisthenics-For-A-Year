@@ -10,8 +10,8 @@ def get_sentinel_user():
 
 class Skill(models.Model):
     skill_id = models.CharField(max_length=100, unique=True)
-    name = models.CharField(max_length=100, unique=True)
-    difficulty = models.CharField(max_length=100, unique=True)
+    name = models.CharField(max_length=100, blank=True)
+    difficulty = models.CharField(max_length=100, blank=True)
     category = models.CharField(max_length=100, blank=True)
     description = models.CharField(max_length=500, blank=True)
     video_url = models.CharField(max_length=100, blank=True)

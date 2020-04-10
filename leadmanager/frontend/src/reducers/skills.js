@@ -1,7 +1,8 @@
-import { GET_SKILLS, DELETE_SKILL, ADD_SKILL } from '../actions/types';
+import _ from 'lodash';
+import { GET_SKILLS, GET_SKILL, DELETE_SKILL, ADD_SKILL } from '../actions/types';
 
 const initialState = {
-  skills: [],
+  skills: {},
 };
 
 export default function (state = initialState, action) {
@@ -9,12 +10,17 @@ export default function (state = initialState, action) {
     case GET_SKILLS:
       return {
         ...state,
-        skills: action.payload,
+        skills: _.mapValues(_.keyBy(action.payload, 'skillID')),
+      };
+    case GET_SKILL:
+      return {
+        ...state,
+        skill: action.payload,
       };
     case DELETE_SKILL:
       return {
         ...state,
-        skills: state.skills.filter((skill) => skill.id !== action.payload),
+        skills: _.filter(state.skills, (skill) => skill.id !== action.payload),
       };
     case ADD_SKILL:
       return {

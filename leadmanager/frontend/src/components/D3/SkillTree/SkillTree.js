@@ -1,15 +1,24 @@
 import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { useDispatch, useSelector } from 'react-redux';
+import _ from 'lodash';
+import { getSkills } from '../../../actions/skills';
 import SkillTreeModal from './SkillTreeModal';
 
 /* Component */
 function SkillTree(props) {
   const { data } = props;
+  const dispatch = useDispatch();
+  const skills = useSelector((state) => _.get(state, 'skills.skills'));
 
   const [notice, setNotice] = React.useState(false);
   const [modalData, setModalData] = React.useState({});
   const [updateD3, setUpdateD3] = React.useState(true);
   const [width, setWidth] = React.useState(1000);
+
+  useEffect(() => {
+    dispatch(getSkills());
+  }, []);
 
   let { newNodeID, svg, tree, rootNode, category } = {
     newNodeID: 0,
@@ -246,14 +255,17 @@ function SkillTree(props) {
       updateRoot(data[node.data.dataPath]);
       return;
     }
-
+    node.data.skillID = node.data.name.replace(/\s+/g, '').toLowerCase();
+    debugger;
+    node.data = _.merge(node.data, skills[node.data.skillID]);
     node.data.category = category;
-    setModalData(node.data);
+
+    setModalData(_.merge(node.data, skills[node.data.skillID]));
     setNotice(true);
   }
 
   useEffect(() => {
-    if (data && d3Container.current && updateD3) {
+    if (data && d3Container.current && updateD3 && !_.isEmpty(skills)) {
       setWidth(d3Container.current.parentElement.clientWidth - margin.left - margin.right);
 
       svg = d3
@@ -267,7 +279,7 @@ function SkillTree(props) {
       updateRoot(data.root);
       setUpdateD3(false);
     }
-  }, [data, d3Container.current]);
+  }, [data, d3Container.current, skills]);
 
   return (
     <div className="d3-component-container">

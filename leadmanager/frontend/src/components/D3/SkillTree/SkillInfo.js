@@ -9,7 +9,7 @@ function SkillInfo(props = {}) {
     description = '',
     difficulty = '',
     musclesUsed = [],
-    associatedInjuries = [],
+    relatedInjuries = [],
     otherNames = [],
     videoURL = '',
     category = '',
@@ -165,7 +165,7 @@ function SkillInfo(props = {}) {
               </TabPane>
               <TabPane tabId="vTabs4">
                 <h6>Related Injuries</h6>
-                <div id="associated-injuries-input">
+                <div id="related-injuries-input">
                   <TagsInput
                     onlyUnique
                     addOnBlur
@@ -174,7 +174,7 @@ function SkillInfo(props = {}) {
                       className: 'react-tagsinput-tag badge-danger disabled',
                     }}
                     inputProps={{ placeholder: '' }}
-                    value={associatedInjuries}
+                    value={relatedInjuries}
                     disabled
                   />
                 </div>

@@ -1,46 +1,53 @@
-import React from 'react';
-import {
-  Button,
-  Col,
-  FormGroup,
-  Input,
-  Row,
-} from 'reactstrap';
-import ImageUpload from '../../CustomUpload/ImageUpload';
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { Button, Col, FormGroup, Input, Row } from 'reactstrap';
 import TagsInput from 'react-tagsinput';
 import Form from 'reactstrap/es/Form';
+import { addSkill } from '../../../actions/skills';
+import ImageUpload from '../../CustomUpload/ImageUpload';
 
 function SkillForm(props = {}) {
-  const { data = {} } = props;
+  const { data = {}, isTest = false } = props;
   const {
     description = '',
-    difficulty = '',
-    category = '',
+    difficulty = 'default',
+    category = 'default',
     musclesUsed = [],
-    associatedInjuries = [],
+    relatedInjuries = [],
     otherNames = [],
     videoURL = '',
+    name = '',
+    skillID = '',
+    id
   } = data;
   const [_description, setDescription] = React.useState(description);
   const [_musclesUsed, setMusclesUsed] = React.useState(musclesUsed);
-  const [_associatedInjuries, setAssociatedInjuries] = React.useState(associatedInjuries);
+  const [_relatedInjuries, setRelatedInjuries] = React.useState(relatedInjuries);
   const [_otherNames, setOtherNames] = React.useState(otherNames);
   const [_videoURL, setVideoURL] = React.useState(videoURL);
+  const [_name, setName] = React.useState(name);
+  const [_skillID, setSkillID] = React.useState(skillID);
   const [_imageFile, setImageFile] = React.useState(null);
   const _difficulty = difficulty ? [difficulty] : [];
   const _category = category ? [category] : [];
+  const dispatch = useDispatch();
+
+
   const onSubmit = (e) => {
     e.preventDefault();
-    console.log(
-      JSON.stringify({
-        _description,
-        _musclesUsed,
-        _associatedInjuries,
-        _otherNames,
-        _videoURL,
-        _imageFile,
-      }),
-    );
+    const skillPayload = {
+      id,
+      description: _description,
+      musclesUsed: _musclesUsed,
+      relatedInjuries: _relatedInjuries,
+      otherNames: _otherNames,
+      video_url: _videoURL,
+      name: _name,
+      skillID: _skillID,
+      difficulty: _difficulty.join(''),
+      category: _category.join(''),
+    };
+    dispatch(addSkill(skillPayload));
   };
   return (
     <Row className="skill-info-form">
@@ -66,6 +73,30 @@ function SkillForm(props = {}) {
                 pattern="https:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"
                 onChange={(e) => setVideoURL(e.target.value)}
                 value={_videoURL}
+              />
+            </FormGroup>
+            <FormGroup className={isTest ? '' : 'invisible'}>
+              <h6>
+                Name<span className="icon-danger">*</span>
+              </h6>
+              <Input
+                className="border-input"
+                placeholder="name"
+                type="text"
+                onChange={(e) => setName(e.target.value)}
+                value={_name}
+              />
+            </FormGroup>
+            <FormGroup className={isTest ? '' : 'invisible'}>
+              <h6>
+                Skill ID <span className="icon-danger">*</span>
+              </h6>
+              <Input
+                className="border-input"
+                placeholder="name"
+                type="text"
+                onChange={(e) => setSkillID(e.target.value)}
+                value={_skillID}
               />
             </FormGroup>
           </Col>
@@ -132,18 +163,18 @@ function SkillForm(props = {}) {
               />
             </div>
             <h6>Related Injuries</h6>
-            <div id="associated-injuries-input">
+            <div id="related-injuries-input">
               <TagsInput
                 onlyUnique
                 addOnBlur
                 addOnPaste
-                onChange={(value) => setAssociatedInjuries(value)}
+                onChange={(value) => setRelatedInjuries(value)}
                 tagProps={{
                   className: 'react-tagsinput-tag badge-danger',
                   placeholder: 'Add an injury',
                 }}
                 inputProps={{ placeholder: 'Add injury' }}
-                value={_associatedInjuries}
+                value={_relatedInjuries}
               />
             </div>
             <h6>Other names</h6>

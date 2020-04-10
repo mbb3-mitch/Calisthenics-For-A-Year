@@ -22,29 +22,29 @@ function Skills() {
             <th>difficulty</th>
             <th>category</th>
             <th>description</th>
-            <th>video_url</th>
-            <th>muscles_used</th>
-            <th>related_injuries</th>
-            <th>other_names</th>
+            <th>videoUrl</th>
+            <th>musclesUsed</th>
+            <th>relatedInjuries</th>
+            <th>otherNames</th>
             <th>owner</th>
-            <th>created_at</th>
+            <th>createdAt</th>
             <th />
           </tr>
         </thead>
         <tbody>
           {skills.map((skill) => (
-            <tr key={skill.id}>
-              <td>{skill.skill_id}</td>
+            <tr key={skill.skillID}>
+              <td>{skill.skillID}</td>
               <td>{skill.name}</td>
               <td>{skill.difficulty}</td>
               <td>{skill.category}</td>
               <td>{skill.description}</td>
-              <td>{skill.video_url}</td>
-              <td>{skill.muscles_used.join(', ')}</td>
-              <td>{skill.related_injuries.join(', ')}</td>
-              <td>{skill.other_names.join(', ')}</td>
+              <td>{skill.videoUrl}</td>
+              <td>{skill.musclesUsed.join(', ')}</td>
+              <td>{skill.relatedInjuries.join(', ')}</td>
+              <td>{skill.otherNames.join(', ')}</td>
               <td>{skill.owner}</td>
-              <td>{skill.created_at}</td>
+              <td>{skill.createdAt}</td>
               <td>
                 <button
                   onClick={() => dispatch(deleteSkill(skill.id))}

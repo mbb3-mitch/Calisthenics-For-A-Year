@@ -10,6 +10,8 @@ function SkillTreeModal(props) {
   const { isOpen, toggle, data } = props;
   const auth = useSelector((state) => state.auth);
 
+
+
   useEffect(() => {
     setIsAuthenticated(auth.isAuthenticated);
   }, [auth]);
