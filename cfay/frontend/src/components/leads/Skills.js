@@ -9,7 +9,7 @@ function Skills() {
 
   useEffect(() => {
     dispatch(getSkills());
-  }, []);
+  }, [dispatch]);
 
   return (
     <>

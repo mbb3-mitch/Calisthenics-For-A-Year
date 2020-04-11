@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import React  from 'react';
+import { useDispatch } from 'react-redux';
 import { Button, Col, FormGroup, Input, Row } from 'reactstrap';
 import TagsInput from 'react-tagsinput';
 import Form from 'reactstrap/es/Form';

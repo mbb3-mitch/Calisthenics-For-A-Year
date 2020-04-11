@@ -3,27 +3,9 @@ import { Link } from 'react-router-dom';
 // JavaScript plugin that hides or shows a component based on your scroll
 import Headroom from 'headroom.js';
 // reactstrap components
-import {
-  Button,
-  Collapse,
-  DropdownToggle,
-  DropdownMenu,
-  DropdownItem,
-  UncontrolledDropdown,
-  NavbarBrand,
-  Navbar,
-  NavItem,
-  Nav,
-  Container,
-  UncontrolledTooltip,
-  Badge,
-  NavLink,
-} from 'reactstrap';
-import { useDispatch, useSelector } from 'react-redux';
-import { logout } from '../../actions/auth';
+import { Collapse, NavbarBrand, Navbar, Container, UncontrolledTooltip } from 'reactstrap';
 // core components
 import NavElement from '../layout/NavElement';
-
 
 function WhiteNavbar() {
   const [collapseOpen, setCollapseOpen] = React.useState(false);

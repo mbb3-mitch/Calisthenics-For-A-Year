@@ -18,7 +18,7 @@ function SkillTree(props) {
 
   useEffect(() => {
     dispatch(getSkills());
-  }, []);
+  });
 
   let { newNodeID, svg, tree, rootNode, category } = {
     newNodeID: 0,

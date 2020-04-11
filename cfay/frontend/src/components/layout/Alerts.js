@@ -21,12 +21,12 @@ function Alerts(props) {
       }
     });
     if (!_.isEmpty(errorMsgs)) _.each(errorMsgs, (msg) => alert.error(msg));
-  }, [errors]);
+  }, [errors, alert]);
   useEffect(() => {
     if (messages.deleteSkill) alert.success(messages.deleteSkill);
     if (messages.addSkill) alert.success(messages.addSkill);
     if (messages.passwordNotMatch) alert.errors(messages.passwordNotMatch);
-  }, [messages]);
+  }, [messages, alert]);
 
   return <></>;
 }

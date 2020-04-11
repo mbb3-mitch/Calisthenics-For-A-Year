@@ -41,7 +41,7 @@ function ImageUpload(props) {
 
   useEffect(() => {
     onChange(file);
-  }, [file]);
+  }, [file, onChange]);
   return (
     <div className="fileinput text-center">
       <input type="file" onChange={handleImageChange} ref={fileInput} />

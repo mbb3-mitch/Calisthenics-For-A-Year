@@ -21,3 +21,7 @@ class Skill(models.Model):
     owner = models.ForeignKey(
         User, related_name="skills", on_delete=models.SET(get_sentinel_user), null=True)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
