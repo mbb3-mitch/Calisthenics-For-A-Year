@@ -1,6 +1,7 @@
 import {
   USER_LOADED,
   USER_LOADING,
+  USER_UPDATED,
   AUTH_ERROR,
   LOGIN_SUCCESS,
   LOGIN_FAIL,
@@ -23,6 +24,9 @@ export default function (state = initialState, action) {
         ...state,
         isLoading: true,
       };
+    case USER_UPDATED: {
+      return { ...state, user: action.payload };
+    }
     case USER_LOADED:
       return {
         ...state,

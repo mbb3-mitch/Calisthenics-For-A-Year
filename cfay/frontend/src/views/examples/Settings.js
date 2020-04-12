@@ -1,17 +1,41 @@
-import React from 'react';
-// react plugin used to create switch buttons
-import Switch from 'react-bootstrap-switch';
+import React, { useState, useEffect } from 'react';
 // reactstrap components
 import { Button, FormGroup, Form, Input, Container, Row, Col } from 'reactstrap';
+import _ from 'lodash';
+import { useDispatch, useSelector } from 'react-redux';
 
 // core components
-import ColorNavbar from '../../components/Navbars/ColorNavbar.js';
-import SettingsHeader from '../../components/Headers/SettingsHeader.js';
-import FooterWhite from '../../components/Footers/FooterWhite.js';
+import ColorNavbar from '../../components/Navbars/ColorNavbar';
+import SettingsHeader from '../../components/Headers/SettingsHeader';
+import FooterWhite from '../../components/Footers/FooterWhite';
+import LoadingMask from '../../components/common/LoadingMask';
+import { updateUser } from '../../actions/auth';
 
 function Settings() {
+  const user = useSelector((state) => _.get(state, 'auth.user'));
+  const { id, firstName, lastName, email } = user;
+
+  const [_firstName, setFirstName] = useState(firstName);
+  const [_lastName, setLastName] = useState(lastName);
+  const [_email, setEmail] = useState(email);
+  const [loading, setLoading] = useState(false);
+  const errors = useSelector((state) => state.errors);
+  const dispatch = useDispatch();
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+
+    const newUser = _.merge(user, {
+      firstName: _firstName,
+      lastName: _lastName,
+      email: _email,
+    });
+    dispatch(updateUser(newUser));
+    setLoading(true);
+  };
+
   document.documentElement.classList.remove('nav-open');
-  React.useEffect(() => {
+  useEffect(() => {
     document.body.classList.add('settings-page');
     window.scrollTo(0, 0);
     document.body.scrollTop = 0;
@@ -19,6 +43,10 @@ function Settings() {
       document.body.classList.remove('settings-page');
     };
   });
+
+  useEffect(() => {
+    setLoading(false);
+  }, [errors, user]);
   return (
     <>
       <ColorNavbar />
@@ -45,7 +73,6 @@ function Settings() {
                       color="danger"
                       data-dismiss="fileinput"
                       href="#pablo"
-                      onClick={(e) => e.preventDefault()}
                     >
                       <i className="fa fa-times" />
                       Remove
@@ -56,60 +83,52 @@ function Settings() {
             </Row>
             <Row>
               <Col className="ml-auto mr-auto" md="6">
-                <Form className="settings-form">
-                  <Row>
-                    <Col md="6" sm="6">
-                      <FormGroup>
-                        <label>First Name</label>
-                        <Input className="border-input" placeholder="First Name" type="text" />
-                      </FormGroup>
-                    </Col>
-                    <Col md="6" sm="6">
-                      <FormGroup>
-                        <label>Last Email</label>
-                        <Input className="border-input" placeholder="Last Name" type="text" />
-                      </FormGroup>
-                    </Col>
-                  </Row>
-                  <FormGroup>
-                    <label>Job Title</label>
-                    <Input className="border-input" placeholder="Job Title" type="text" />
-                  </FormGroup>
-                  <FormGroup>
-                    <label>Description</label>
-                    <Input
-                      placeholder="This is a textarea limited to 150 characters."
-                      className="textarea-limited"
-                      type="textarea"
-                      maxLength="150"
-                      rows="3"
-                    />
-                    <h5>
-                      <small>
-                        <span className="pull-right" id="textarea-limited-message">
-                          150 characters left
-                        </span>
-                      </small>
-                    </h5>
-                  </FormGroup>
-                  <label>Notifications</label>
-                  <ul className="notifications">
-                    <li className="notification-item">
-                      Updates regarding platform changes <Switch onColor="info" offColor="info" />
-                    </li>
-                    <li className="notification-item">
-                      Updates regarding product changes <Switch onColor="info" offColor="info" />
-                    </li>
-                    <li className="notification-item">
-                      Weekly newsletter <Switch onColor="info" offColor="info" />
-                    </li>
-                  </ul>
-                  <div className="text-center">
-                    <Button className="btn-wd btn-round" color="info" type="submit">
-                      Save
-                    </Button>
-                  </div>
-                </Form>
+                <LoadingMask loading={loading}>
+                  <Form className="settings-form" onSubmit={onSubmit}>
+                    <Row>
+                      <Col md="6" sm="6">
+                        <FormGroup>
+                          <label>First Name</label>
+                          <Input
+                            className="border-input"
+                            placeholder="First Name"
+                            type="text"
+                            onChange={(e) => setFirstName(e.target.value)}
+                            value={_firstName}
+                          />
+                        </FormGroup>
+                      </Col>
+                      <Col md="6" sm="6">
+                        <FormGroup>
+                          <label>Last Name</label>
+                          <Input
+                            className="border-input"
+                            placeholder="Last Name"
+                            type="text"
+                            onChange={(e) => setLastName(e.target.value)}
+                            value={_lastName}
+                          />
+                        </FormGroup>
+                      </Col>
+                    </Row>
+                    <FormGroup>
+                      <label>Email</label>
+                      <Input
+                        className="border-input"
+                        placeholder="Email"
+                        type="email"
+                        onChange={(e) => setEmail(e.target.value)}
+                        value={_email}
+                      />
+                    </FormGroup>
+                    <div className="text-center">
+                      <Button className="btn-wd btn-round" color="info" type="submit">
+                        Save
+                      </Button>
+                    </div>
+                  </Form>
+
+                </LoadingMask>
               </Col>
             </Row>
           </Container>

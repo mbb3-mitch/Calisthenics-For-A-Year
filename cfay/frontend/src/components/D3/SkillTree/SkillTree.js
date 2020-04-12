@@ -18,7 +18,7 @@ function SkillTree(props) {
 
   useEffect(() => {
     dispatch(getSkills());
-  });
+  }, [dispatch]);
 
   let { newNodeID, svg, tree, rootNode, category } = {
     newNodeID: 0,
@@ -31,7 +31,7 @@ function SkillTree(props) {
   const d3Container = useRef(null);
   const transitionDuration = 750;
   const margin = { top: 40, right: 30, bottom: 30, left: 30 };
-  const height = 2000 - margin.top - margin.bottom;
+  const height = 1300 - margin.top - margin.bottom;
 
   function generateGroupNodeAtts(nodeElements) {
     const attrs = {
@@ -256,7 +256,6 @@ function SkillTree(props) {
       return;
     }
     node.data.skillID = node.data.name.replace(/\s+/g, '').toLowerCase();
-    debugger;
     node.data = _.merge(node.data, skills[node.data.skillID]);
     node.data.category = category;
 

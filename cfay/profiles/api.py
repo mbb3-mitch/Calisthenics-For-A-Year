@@ -33,7 +33,7 @@ class LoginAPI(generics.GenericAPIView):
     })
 
 # Get User API
-class UserAPI(generics.RetrieveAPIView):
+class UserAPI(generics.RetrieveUpdateDestroyAPIView):
   permission_classes = [
     permissions.IsAuthenticated,
   ]
@@ -41,3 +41,12 @@ class UserAPI(generics.RetrieveAPIView):
 
   def get_object(self):
     return self.request.user
+
+  def put(self, request, *args, **kwargs):
+    serializer = self.get_serializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    user = serializer.update()
+
+    return Response({
+      "user": UserSerializer(user, context=self.get_serializer_context()).data,
+    })

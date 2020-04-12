@@ -4,6 +4,7 @@ import { returnErrors } from './messages';
 import {
   USER_LOADED,
   USER_LOADING,
+  USER_UPDATED,
   AUTH_ERROR,
   LOGIN_SUCCESS,
   LOGIN_FAIL,
@@ -11,6 +12,26 @@ import {
   REGISTER_SUCCESS,
   REGISTER_FAIL,
 } from './types';
+
+// Setup config with token - helper function
+export const tokenConfig = (getState) => {
+  // Get token from state
+  const { token } = getState().auth;
+
+  // Headers
+  const config = {
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  };
+
+  // If token, add to headers config
+  if (token) {
+    config.headers.Authorization = `Token ${token}`;
+  }
+
+  return config;
+};
 
 // CHECK TOKEN & LOAD USER
 export const loadUser = () => (dispatch, getState) => {
@@ -104,22 +125,20 @@ export const logout = () => (dispatch, getState) => {
     });
 };
 
-// Setup config with token - helper function
-export const tokenConfig = (getState) => {
-  // Get token from state
-  const token = getState().auth.token;
+// UPDATE USER
+export const updateUser = (user) => (dispatch, getState) => {
+  // Request Body
+  const body = JSON.stringify(user);
 
-  // Headers
-  const config = {
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  };
-
-  // If token, add to headers config
-  if (token) {
-    config.headers['Authorization'] = `Token ${token}`;
-  }
-
-  return config;
+  axios
+    .patch(`/api/auth/user`, body, tokenConfig(getState))
+    .then((res) => {
+      dispatch({
+        type: USER_UPDATED,
+        payload: res.data,
+      });
+    })
+    .catch((err) => {
+      dispatch(returnErrors(err.response.data, err.response.status));
+    });
 };

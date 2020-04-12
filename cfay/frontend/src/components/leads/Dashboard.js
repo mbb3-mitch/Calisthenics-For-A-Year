@@ -10,11 +10,6 @@ export default function Dashboard() {
     <>
       <Header />
       <div className="container" style={{ marginTop: '100px' }}>
-        <Row className="">
-          <Col>
-            <SkillForm isTest />
-          </Col>
-        </Row>
         <Row>
           <Col>
             <Skills />

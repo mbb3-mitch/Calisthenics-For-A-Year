@@ -15,7 +15,7 @@ function Skills() {
     <>
       <h2>Skills</h2>
       <div className="table-responsive">
-        <table className="table table-striped">
+        <table className="table table-striped table-condensed">
           <thead className="thead-dark">
             <tr>
               <th>identifier</th>

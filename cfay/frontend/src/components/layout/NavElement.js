@@ -21,7 +21,6 @@ function NavElement() {
   const { isAuthenticated, user } = auth;
 
   const authLinks = (
-
     <>
       <NavItem>
         <NavLink href="/dashboard">Dashboard</NavLink>
@@ -241,7 +240,7 @@ function NavElement() {
           </div>
         </DropdownToggle>
         <DropdownMenu className="dropdown-info" right>
-          <DropdownItem href="/profile-page">Me</DropdownItem>
+          {/* TODO: <DropdownItem href="/profile-page">Profile</DropdownItem> */}
           <DropdownItem href="/settings">Settings</DropdownItem>
           <DropdownItem divider />
           <DropdownItem onClick={() => dispatch(logout(user))}>Sign out</DropdownItem>
@@ -252,15 +251,14 @@ function NavElement() {
 
   const guestLinks = (
     <NavItem>
-      <Button className="btn-round" color="success" href="/login">
+      {/*<Button className="btn-round" color="success" href="/login">
         Login
-      </Button>
+      </Button>*/}
     </NavItem>
   );
 
   return (
     <Nav className="ml-auto" navbar>
-
       {isAuthenticated ? authLinks : guestLinks}
     </Nav>
   );

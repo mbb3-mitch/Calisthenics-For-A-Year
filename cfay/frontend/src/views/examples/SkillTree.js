@@ -10,32 +10,31 @@ import SkillTree from '../../components/D3/SkillTree/SkillTree.js';
 
 import Progressions from '../../data/Progressions.js';
 
-function Discover() {
+function SkillTreePage() {
   document.documentElement.classList.remove('nav-open');
   React.useEffect(() => {
-    document.body.classList.add('discover');
+    document.body.classList.add('skill-tree');
     window.scrollTo(0, 0);
     document.body.scrollTop = 0;
     return function cleanup() {
-      document.body.classList.remove('discover');
+      document.body.classList.remove('skill-tree');
     };
   });
   return (
     <>
       <Header />
       <div className="wrapper">
-        <div className="wrapper">
-          <div className="main">
-            <div className="section">
-              <Container>
-                <Row>
-                  <Col className="ml-auto mr-auto text-center" md="12" xs="12">
-                    <SkillTree data={Progressions} />
-                  </Col>
-                </Row>
-              </Container>
-            </div>
+        <div className="main">
+          <div className="section">
+            <Container>
+              <Row>
+                <Col className="ml-auto mr-auto text-center" md="12" xs="12">
+                  <SkillTree data={Progressions} />
+                </Col>
+              </Row>
+            </Container>
           </div>
+
         </div>
       </div>
       <FooterWhite />
@@ -43,4 +42,4 @@ function Discover() {
   );
 }
 
-export default Discover;
+export default SkillTreePage;

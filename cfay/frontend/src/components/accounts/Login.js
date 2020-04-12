@@ -95,7 +95,7 @@ function Login() {
                         login
                       </Button>
                     </Form>
-                    <div className="login">
+                    {/* <div className="login">
                       <p className="ml-auto mr-auto">
                         Don't have an account? <Link to="/register">Register</Link>
                       </p>
@@ -109,7 +109,7 @@ function Login() {
                           Forgot password?
                         </Button>
                       </Link>
-                    </div>
+                    </div>*/}
                   </Card>
                 </LoadingMask>
               </Col>
