@@ -55,33 +55,13 @@ export default {
       {
         name: 'German Hang',
         difficulty: 'beginner',
-        description: 'An example description for the skill template',
-        otherNames: ['Alias 1', ' Alias 2'],
-        musclesUsed: [
-          'Biceps',
-          'Bicep femoris',
-          'Deltoid',
-          'Gluteus maximus',
-          'Latissimus dorsi',
-          'Soleus',
-          'Supraspinatus',
-          'Trapezius',
-          'Tibials anterior',
-          'Lateralis',
-          'Wrist extensors',
-        ],
-        associatedInjuries: [
-          'Torn ligaments/ tendons in arms',
-          'Wrist injury',
-          'Shoulder injury',
-          'Elbow injury',
-        ],
         videoURL: 'https://www.youtube.com/embed/mNBYfyEbCeA',
         children: [
           {
             name: 'Skin the Cat',
             milestone: true,
             difficulty: 'beginner',
+            videoURL: 'https://www.youtube.com/embed/7JdffYq-2ho',
             children: [
               {
                 name: 'Tuck Back Lever',
@@ -103,6 +83,7 @@ export default {
                                 name: 'Back Lever',
                                 milestone: true,
                                 difficulty: 'intermediate',
+                                videoURL: 'https://www.youtube.com/embed/1yQJ9vA-Uhw',
                                 children: [
                                   {
                                     name: 'BL Pullout',
@@ -117,8 +98,11 @@ export default {
                                             difficulty: 'advanced',
                                             children: [
                                               {
-                                                name: 'Handstand Lower to BL',
+                                                name: 'Handstand to Hefesto',
                                                 milestone: true,
+                                                videoURL:
+                                                  'https://www.youtube.com/embed/ZYRXtP7rfjY',
+
                                                 difficulty: 'advanced',
                                                 children: null,
                                               },
@@ -147,50 +131,52 @@ export default {
         difficulty: 'beginner',
         children: [
           {
-            name: 'Skin the Cat',
+            name: 'Tuck Front Lever',
             difficulty: 'beginner',
             children: [
               {
-                name: 'Tuck Front Lever',
-                difficulty: 'beginner',
+                name: 'Adv Tuck Front Lever',
+                difficulty: 'intermediate',
                 children: [
                   {
-                    name: 'Adv Tuck Front Lever',
+                    name: 'Straddle Front Lever',
                     difficulty: 'intermediate',
                     children: [
                       {
-                        name: 'Straddle Front Lever',
+                        name: 'One leg Front Lever',
                         difficulty: 'intermediate',
                         children: [
                           {
-                            name: 'One leg Front Lever',
+                            name: 'Front Lever',
+                            milestone: true,
                             difficulty: 'intermediate',
+                            videoURL: 'https://www.youtube.com/embed/pyVyLPfJpQY',
+
                             children: [
                               {
-                                name: 'Front Lever',
-                                milestone: true,
-                                difficulty: 'intermediate',
+                                name: 'Front Lever to Inverted',
+                                difficulty: 'advanced',
                                 children: [
                                   {
-                                    name: 'Front Lever to Inverted',
+                                    name: 'Hanging Pull FL to Inverted',
                                     difficulty: 'advanced',
                                     children: [
                                       {
-                                        name: 'Hanging Pull FL to Inverted',
+                                        name: '360 Pull',
+                                        videoURL:
+                                          'https://www.youtube.com/embed/9fww18IPxMw?start=22',
+                                        milestone: true,
                                         difficulty: 'advanced',
-                                        children: [
-                                          {
-                                            name: '360 Pull',
-                                            milestone: true,
-                                            difficulty: 'advanced',
-                                            children: null,
-                                          },
-                                          {
-                                            name: 'Circle Front Lever',
-                                            difficulty: 'advanced',
-                                            children: null,
-                                          },
-                                        ],
+                                        children: null,
+                                      },
+                                      {
+                                        name: 'Circle Front Lever',
+                                        milestone: true,
+                                        videoURL:
+                                          'https://www.youtube.com/embed/ZiUXNRmnC9o?start=4',
+
+                                        difficulty: 'advanced',
+                                        children: null,
                                       },
                                     ],
                                   },
@@ -219,6 +205,7 @@ export default {
               {
                 name: 'Row',
                 milestone: true,
+                videoURL: 'https://www.youtube.com/embed/qlry7NuFiFY?start=80',
                 difficulty: 'beginner',
                 children: [
                   {
@@ -258,6 +245,7 @@ export default {
                             children: [
                               {
                                 name: 'One Arm Row',
+                                videoURL: 'https://www.youtube.com/embed/15zd96I5Oa8',
                                 milestone: true,
                                 difficulty: 'intermediate',
                                 children: null,
@@ -295,6 +283,7 @@ export default {
                 children: [
                   {
                     name: 'Pull Up',
+                    videoURL: 'https://www.youtube.com/embed/eGo4IYlbE5g',
                     milestone: true,
                     difficulty: 'beginner',
                     children: [
@@ -325,6 +314,8 @@ export default {
                                               {
                                                 name: 'One Arm Pull Up',
                                                 milestone: true,
+                                                videoURL:
+                                                  'https://www.youtube.com/embed/vdjWgw98EeI',
                                                 difficulty: 'advanced',
                                                 children: null,
                                               },
@@ -365,6 +356,8 @@ export default {
                                           {
                                             name: 'Muscle Up',
                                             milestone: true,
+                                            videoURL:
+                                              'https://www.youtube.com/embed/pS1A--3mNZ4?start=15',
                                             difficulty: 'intermediate',
                                             children: [
                                               {
@@ -380,8 +373,10 @@ export default {
                                                         difficulty: 'intermediate',
                                                         children: [
                                                           {
-                                                            name: 'OA Straight MU',
+                                                            name: 'One Arm Muscle Up',
                                                             milestone: true,
+                                                            videoURL:
+                                                              'https://www.youtube.com/embed/ob94c4do1Ic?start=30',
                                                             difficulty: 'advanced',
                                                             children: null,
                                                           },
@@ -437,6 +432,7 @@ export default {
                       {
                         name: 'Human Flag',
                         milestone: true,
+                        videoURL: 'https://www.youtube.com/embed/v73VULYZWCI',
                         difficulty: 'beginner',
                         children: null,
                       },
@@ -473,6 +469,7 @@ export default {
                     children: [
                       {
                         name: 'L-sit',
+                        videoURL: 'https://www.youtube.com/embed/cu0fHp8HCDo',
                         milestone: true,
                         difficulty: 'beginner',
                         children: [
@@ -487,6 +484,7 @@ export default {
                                   {
                                     name: '45° V-sit',
                                     milestone: true,
+                                    videoURL: 'https://www.youtube.com/embed/emyOfFK2S8o?start=92',
                                     difficulty: 'intermediate',
                                     children: [
                                       {
@@ -495,6 +493,8 @@ export default {
                                         children: [
                                           {
                                             name: '100° V-sit (I-sit)',
+                                            videoURL:
+                                              'https://www.youtube.com/embed/P83rvEDFTjg?start=10',
                                             difficulty: 'intermediate',
                                             children: [
                                               {
@@ -516,6 +516,8 @@ export default {
                                                               {
                                                                 name: 'Manna',
                                                                 milestone: true,
+                                                                videoURL:
+                                                                  'https://www.youtube.com/embed/L7reIo5f6uo?start=40',
                                                                 difficulty: 'advanced',
                                                                 children: null,
                                                               },
@@ -570,6 +572,7 @@ export default {
                           {
                             name: 'Bridge',
                             milestone: true,
+                            videoURL: 'https://www.youtube.com/embed/WhYis4MMoak',
                             difficulty: 'beginner',
                             children: [
                               {
@@ -591,6 +594,8 @@ export default {
                                               {
                                                 name: 'One Arm Bridge',
                                                 milestone: true,
+                                                videoURL:
+                                                  'https://www.youtube.com/embed/19drUP1sW08?start=157',
                                                 difficulty: 'intermediate',
                                                 children: null,
                                               },
@@ -629,6 +634,7 @@ export default {
                   {
                     name: 'Handstand',
                     milestone: true,
+                    videoURL: 'https://www.youtube.com/embed/WFabFPU5258?start=10',
                     difficulty: 'beginner',
                     children: [
                       {
@@ -638,6 +644,7 @@ export default {
                           {
                             name: 'Ring Handstand',
                             milestone: true,
+                            videoURL: 'https://www.youtube.com/embed/UU2gnuYZYcE?start=140',
                             difficulty: 'intermediate',
                             children: null,
                           },
@@ -650,6 +657,7 @@ export default {
                           {
                             name: 'One Arm Handstand',
                             milestone: true,
+                            videoURL: 'https://www.youtube.com/embed/82lZVOJKCAE?start=8',
                             difficulty: 'advanced',
                             children: null,
                           },
@@ -675,6 +683,7 @@ export default {
                                 children: [
                                   {
                                     name: 'Handstand PU',
+                                    videoURL: 'https://www.youtube.com/embed/Y9gF0C2sYVA',
                                     milestone: true,
                                     difficulty: 'intermediate',
                                     children: null,
@@ -704,6 +713,7 @@ export default {
               {
                 name: 'Dip',
                 milestone: true,
+                videoURL: 'https://www.youtube.com/embed/2z8JmcrW-As',
                 difficulty: 'beginner',
                 children: [
                   {
@@ -732,6 +742,7 @@ export default {
                   {
                     name: 'Ring Dip',
                     milestone: true,
+                    videoURL: 'https://www.youtube.com/embed/EznLCDBAPIU',
                     difficulty: 'beginner',
                     children: [
                       {
@@ -745,6 +756,7 @@ export default {
                               {
                                 name: 'Ring L-sit Dip',
                                 milestone: true,
+                                videoURL: 'https://www.youtube.com/embed/zMJpC7y-6SE',
                                 difficulty: 'intermediate',
                                 children: [
                                   {
@@ -757,6 +769,9 @@ export default {
                                         children: [
                                           {
                                             name: 'RTO 90° DIP',
+                                            milestone: true,
+                                            videoURL:
+                                              'https://www.youtube.com/embed/cLkkMqoRT3Q?start=211',
                                             difficulty: 'advanced',
                                             children: null,
                                           },
@@ -791,6 +806,7 @@ export default {
         children: [
           {
             name: 'Push Up',
+            videoURL: 'https://www.youtube.com/embed/IODxDxX7oi4',
             milestone: true,
             difficulty: 'beginner',
             children: [
@@ -829,10 +845,15 @@ export default {
                                               {
                                                 name: 'OA PU',
                                                 milestone: true,
+                                                videoURL:
+                                                  'https://www.youtube.com/embed/yYLngtihzQ0?start=10',
                                                 difficulty: 'intermediate',
                                                 children: [
                                                   {
                                                     name: 'Ring OA PU',
+                                                    videoURL:
+                                                      'https://www.youtube.com/embed/jgc8mVcxwQE',
+
                                                     milestone: true,
                                                     difficulty: 'advanced',
                                                     children: null,
@@ -875,6 +896,8 @@ export default {
                                     children: [
                                       {
                                         name: 'RTO Maltese PU',
+                                        milestone: true,
+                                        videoURL: 'https://www.youtube.com/embed/GUtcCXvDyeA',
                                         difficulty: 'advanced',
                                         children: [
                                           {
@@ -893,7 +916,16 @@ export default {
                                                         name: 'Ring Wall Maltese PU',
                                                         milestone: true,
                                                         difficulty: 'elite',
-                                                        children: null,
+                                                        children: [
+                                                          {
+                                                            name: 'Pelican',
+                                                            milestone: true,
+                                                            videoURL:
+                                                              'https://www.youtube.com/embed/ScvLFdof3ys?start=20',
+                                                            difficulty: 'elite',
+                                                            children: null,
+                                                          },
+                                                        ],
                                                       },
                                                     ],
                                                   },
@@ -927,6 +959,7 @@ export default {
           {
             name: 'Frog Stand',
             milestone: true,
+            videoURL: 'https://www.youtube.com/embed/kKVJuYVhL1U',
             difficulty: 'beginner',
             children: [
               {
@@ -952,11 +985,13 @@ export default {
                                   {
                                     name: 'Planche',
                                     milestone: true,
+                                    videoURL: 'https://www.youtube.com/embed/UZ-1jwG7aQ4?start=26',
                                     difficulty: 'advanced',
                                     children: [
                                       {
                                         name: 'Maltese',
                                         milestone: true,
+                                        videoURL: 'https://www.youtube.com/embed/5UUCEqVJ4kg',
                                         difficulty: 'elite',
                                         children: null,
                                       },
@@ -984,6 +1019,7 @@ export default {
                                   {
                                     name: 'Planche Push Up',
                                     milestone: true,
+                                    videoURL: 'https://www.youtube.com/embed/kw0kXtvOpfU?start=5',
                                     difficulty: 'elite',
                                     children: null,
                                   },
@@ -1002,6 +1038,7 @@ export default {
                       {
                         name: 'Elbow Lever',
                         milestone: true,
+                        videoURL: 'https://www.youtube.com/embed/ZNCFXIIB0eQ',
                         difficulty: 'beginner',
                         children: [
                           {
@@ -1014,6 +1051,7 @@ export default {
                                 children: [
                                   {
                                     name: 'OA Elbow Lever',
+                                    videoURL: 'https://www.youtube.com/embed/8fPa9sSL53g?start=7',
                                     milestone: true,
                                     difficulty: 'intermediate',
                                     children: null,
@@ -1065,6 +1103,7 @@ export default {
                             children: [
                               {
                                 name: 'Dragon Flag',
+                                videoURL: 'https://www.youtube.com/embed/qoAuAvPcfwM?start=5',
                                 milestone: true,
                                 difficulty: 'intermediate',
                                 children: [
@@ -1074,6 +1113,8 @@ export default {
                                     children: [
                                       {
                                         name: 'One Arm Dragon Flag',
+                                        videoURL:
+                                          'https://www.youtube.com/embed/qoAuAvPcfwM?start=21',
                                         milestone: true,
                                         difficulty: 'advanced',
                                         children: null,
@@ -1094,6 +1135,7 @@ export default {
                     children: [
                       {
                         name: 'Hanging Leg Raise T2B',
+                        videoURL: 'https://www.youtube.com/embed/Mo5zdUSuok0',
                         milestone: true,
                         difficulty: 'beginner',
                         children: [
@@ -1103,6 +1145,8 @@ export default {
                             children: [
                               {
                                 name: 'OA HLR T2B',
+                                milestone: true,
+                                videoURL: 'https://www.youtube.com/embed/sEV28ms0OEA',
                                 difficulty: 'beginner',
                                 children: null,
                               },
@@ -1176,6 +1220,7 @@ export default {
                                 children: [
                                   {
                                     name: 'Straight Leg Ab Wheel',
+                                    videoURL: 'https://www.youtube.com/embed/JL_h9SPJDmg?start=54',
                                     milestone: true,
                                     difficulty: 'intermediate',
                                     children: [
@@ -1185,6 +1230,7 @@ export default {
                                         children: [
                                           {
                                             name: 'One Arm Ab Wheel',
+                                            videoURL: 'https://www.youtube.com/embed/0Yy2EYiMWS0',
                                             milestone: true,
                                             difficulty: 'advanced',
                                             children: null,
@@ -1224,6 +1270,7 @@ export default {
             children: [
               {
                 name: 'Full Squat',
+                videoURL: 'https://www.youtube.com/embed/X0qC1k0Zi6k?start=11',
                 milestone: true,
                 difficulty: 'beginner',
                 children: [
@@ -1241,10 +1288,13 @@ export default {
                             children: [
                               {
                                 name: 'Pistol Squat',
+                                videoURL: 'https://www.youtube.com/embed/R1mxpLzYgxM',
+                                difficulty: 'beginner',
                                 milestone: true,
                                 children: [
                                   {
                                     name: 'Natural OL Press',
+                                    videoURL: 'https://www.youtube.com/embed/g5p1FVxOHX8',
                                     milestone: true,
                                     difficulty: 'intermediate',
                                     children: [
@@ -1299,6 +1349,7 @@ export default {
                                   {
                                     name: 'Adv Shrimp Squat',
                                     milestone: true,
+                                    videoURL: 'https://www.youtube.com/embed/_FBuC-VPbRY',
                                     difficulty: 'intermediate',
                                     children: [
                                       {
@@ -1347,6 +1398,7 @@ export default {
                       {
                         name: 'Nordic Curl',
                         milestone: true,
+                        videoURL: 'https://www.youtube.com/embed/DQQleh4xUjU',
                         difficulty: 'intermediate',
                         children: [
                           {
@@ -1359,6 +1411,7 @@ export default {
                                 children: [
                                   {
                                     name: 'One Leg Nordic Curl',
+                                    videoURL: 'https://www.youtube.com/embed/0LgsFpczRNc',
                                     milestone: true,
                                     difficulty: 'advanced',
                                     children: null,

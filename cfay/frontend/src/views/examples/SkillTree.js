@@ -4,11 +4,11 @@ import React from 'react';
 import { Container, Row, Col } from 'reactstrap';
 
 // core components
-import Header from '../../components/layout/Header.js';
-import FooterWhite from '../../components/Footers/FooterWhite.js';
-import SkillTree from '../../components/D3/SkillTree/SkillTree.js';
+import Header from '../../components/layout/Header';
+import FooterWhite from '../../components/Footers/FooterWhite';
+import SkillTree from '../../components/D3/SkillTree/SkillTree';
 
-import Progressions from '../../data/Progressions.js';
+import Progressions from '../../data/Progressions';
 
 function SkillTreePage() {
   document.documentElement.classList.remove('nav-open');

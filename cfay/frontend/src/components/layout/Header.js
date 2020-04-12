@@ -1,7 +1,8 @@
 import React from 'react';
 import { Collapse, Container, Navbar, NavbarBrand } from 'reactstrap';
-import NavElement from './NavElement';
 import Headroom from 'headroom.js';
+
+import NavElement from './NavElement';
 
 function Header() {
   const [collapseOpen, setCollapseOpen] = React.useState(false);
