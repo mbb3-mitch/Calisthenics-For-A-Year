@@ -12,6 +12,8 @@ django-rest-knox = "*"
 psycopg2 = "*"
 django-cors-headers = "*"
 pillow = "*"
+gunicorn = "*"
+psycopg2-binary = "*"
 
 [requires]
 python_version = "3.8"
