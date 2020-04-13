@@ -109,6 +109,7 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/2.1/howto/static-files/
 
 STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
 
@@ -118,20 +119,20 @@ CORS_ORIGIN_WHITELIST = [
 
 SECRET_KEY = 't7g$gddxotz%5_gwrt64xf#-bjwr(bk_#10!ur9et_s-*vhqti'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['159.203.35.199', 'calisthenicsforayear.com']
 
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'cfay',
-        'USER': 'root',
-        'PASSWORD': 'admin123',
+        'USER': 'cfayadmin',
+        'PASSWORD': 'cfay2020',
         'HOST': 'localhost',
         'PORT': '',
     }
 }
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 # Settings here.
 
