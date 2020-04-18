@@ -251,9 +251,9 @@ function NavElement() {
 
   const guestLinks = (
     <NavItem>
-      {/*<Button className="btn-round" color="success" href="/login">
+      <Button className="btn-round" color="success" href="/login">
         Login
-      </Button>*/}
+      </Button>
     </NavItem>
   );
 
