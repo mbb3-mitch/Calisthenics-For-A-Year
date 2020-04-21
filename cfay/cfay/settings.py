@@ -10,6 +10,10 @@ environ.Env.read_env()
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FRONTEND_DIR = os.path.abspath(
+    os.path.join(BASE_DIR, 'frontend'))
+BUILD_DIR = os.path.join(FRONTEND_DIR, 'build')
+FRONTEND_STATIC_DIR = os.path.join(FRONTEND_DIR, 'build', 'static')
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/2.1/howto/deployment/checklist/
@@ -51,7 +55,7 @@ ROOT_URLCONF = 'cfay.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BUILD_DIR],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -106,6 +110,12 @@ USE_TZ = True
 
 STATIC_URL = '/api/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'api/static')
+FRONTEND_STATIC_URL = '/static/'
+PUBLIC_URL = '/public/'
+
+STATICFILES_DIRS = (
+    FRONTEND_STATIC_DIR,
+)
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 MEDIA_URL = '/media/'
 

@@ -10,7 +10,9 @@ export default function (state = initialState, action) {
     case GET_SKILLS:
       return {
         ...state,
-        skills: _.mapValues(_.keyBy(action.payload, 'skillID')),
+        skills: _.isEmpty(action.payload)
+          ? { noSkills: true }
+          : _.mapValues(_.keyBy(action.payload, 'skillID')),
       };
     case GET_SKILL:
       return {
