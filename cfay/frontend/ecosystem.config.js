@@ -7,7 +7,7 @@ module.exports = {
     {
       name      : 'cfay',
       script    : 'npm',
-      args      : 'run start:prod',
+      args      : 'run start:production',
       env_production : {
         NODE_ENV: 'production'
       }
