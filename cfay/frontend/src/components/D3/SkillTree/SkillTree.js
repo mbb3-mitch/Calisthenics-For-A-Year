@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
 import { useDispatch, useSelector } from 'react-redux';
 import _ from 'lodash';
+import { FormGroup, Input, Label } from 'reactstrap';
 import { getSkills } from '../../../actions/skills';
 import SkillTreeModal from './SkillTreeModal';
 
@@ -15,6 +16,7 @@ function SkillTree(props) {
   const [modalData, setModalData] = React.useState({});
   const [updateD3, setUpdateD3] = React.useState(true);
   const [width, setWidth] = React.useState(1000);
+  const [selectedSkillDisplay, setSelectedSkillDisplay] = React.useState('0');
 
   useEffect(() => {
     dispatch(getSkills());
@@ -45,6 +47,9 @@ function SkillTree(props) {
         }
         if (node.data.milestone) {
           classes.push('node--milestone');
+        }
+        if (!node.data.root && !node.data.pathRoot && !node.data.complete) {
+          classes.push('node--incomplete');
         }
 
         switch (node.data.difficulty) {
@@ -198,8 +203,36 @@ function SkillTree(props) {
     const linkEnter = link
       .enter()
       .insert('path', 'g')
-      .attr('class', 'link')
-      .attr('d', (d) => {
+      .attr('class', (node) => {
+        const classes = ['link'];
+        const { root: isRoot, rootNode: isRootNode, complete: isComplete } = node.data;
+        const {
+          root: isParentRoot,
+          rootNode: isParentRootNode,
+          complete: isParentComplete,
+        } = node.parent.data;
+        if (isRoot) {
+          classes.push('link--root');
+        }
+        if (isRootNode) {
+          classes.push('link--root-node');
+        }
+
+        if (!isParentRoot && isComplete && (isParentRoot || isParentRootNode || isParentComplete)) {
+          classes.push('link--complete');
+        }
+
+        if (
+          !isParentRoot &&
+          !isComplete &&
+          (isParentRoot || isParentRootNode || isParentComplete)
+        ) {
+          classes.push('link--in-progress');
+        }
+
+        return classes.join(' ');
+      })
+      .attr('d', () => {
         const o = { x: source.x0, y: source.y0 };
         return diagonal(o, o);
       });
@@ -280,10 +313,46 @@ function SkillTree(props) {
     }
   }, [data, d3Container.current, skills]);
 
+  function skillTreeClasses() {
+    return `skill-tree skill-display-${selectedSkillDisplay}`;
+  }
   return (
-    <div className="d3-component-container">
-      <svg className="d3-component" ref={d3Container} />
-      ;
+    <div className="skill-tree-container">
+      <FormGroup tag="fieldset" className="pull-right pt-3">
+        <FormGroup check>
+          <Label check>
+            <Input
+              type="radio"
+              name="skill-display"
+              value="0"
+              checked={selectedSkillDisplay === '0'}
+              onChange={(e) => setSelectedSkillDisplay(e.target.value)}
+            />
+            All Skills
+          </Label>
+          <Label check>
+            <Input
+              type="radio"
+              name="skill-display"
+              value="1"
+              checked={selectedSkillDisplay === '1'}
+              onChange={(e) => setSelectedSkillDisplay(e.target.value)}
+            />
+            Completed Skills
+          </Label>
+          <Label check>
+            <Input
+              type="radio"
+              name="skill-display"
+              value="2"
+              checked={selectedSkillDisplay === '2'}
+              onChange={(e) => setSelectedSkillDisplay(e.target.value)}
+            />
+            Progression
+          </Label>
+        </FormGroup>
+      </FormGroup>
+      <svg className={skillTreeClasses()} ref={d3Container} />
       <SkillTreeModal
         isOpen={notice}
         toggle={() => {

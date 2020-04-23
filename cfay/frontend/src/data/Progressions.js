@@ -55,6 +55,7 @@ export default {
       {
         name: 'German Hang',
         difficulty: 'beginner',
+        complete: true,
         videoURL: 'https://www.youtube.com/embed/mNBYfyEbCeA',
         children: [
           {
