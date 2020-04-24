@@ -39,17 +39,22 @@ function SkillTree(props) {
     const attrs = {
       class: (node) => {
         const classes = ['node node-group'];
-        if (node.data.root) {
+        const { root: isRoot, rootNode: isRootNode, complete: isComplete, milestone } = node.data;
+        const { complete: isParentComplete, rootNode: isParentRootNode } =
+          node && node.parent ? node.parent.data : {};
+        if (isRoot) {
           classes.push('node--root');
-        }
-        if (node.data.rootNode) {
+        } else if (isRootNode) {
           classes.push('node--root-node');
-        }
-        if (node.data.milestone) {
-          classes.push('node--milestone');
-        }
-        if (!node.data.root && !node.data.pathRoot && !node.data.complete) {
+        } else if (isComplete) {
+          classes.push('node--complete');
+        } else if (!isComplete && (isParentComplete || isParentRootNode)) {
+          classes.push('node--in-progress');
+        } else {
           classes.push('node--incomplete');
+        }
+        if (milestone) {
+          classes.push('node--milestone');
         }
 
         switch (node.data.difficulty) {
@@ -211,23 +216,14 @@ function SkillTree(props) {
           rootNode: isParentRootNode,
           complete: isParentComplete,
         } = node.parent.data;
-        if (isRoot) {
+        if (isRootNode && isParentRoot) {
           classes.push('link--root');
-        }
-        if (isRootNode) {
-          classes.push('link--root-node');
-        }
-
-        if (!isParentRoot && isComplete && (isParentRoot || isParentRootNode || isParentComplete)) {
+        } else if (isComplete && (isParentRootNode || isParentComplete)) {
           classes.push('link--complete');
-        }
-
-        if (
-          !isParentRoot &&
-          !isComplete &&
-          (isParentRoot || isParentRootNode || isParentComplete)
-        ) {
+        } else if (!isComplete && (isParentRootNode || isParentComplete)) {
           classes.push('link--in-progress');
+        } else if (!isParentComplete && !isComplete) {
+          classes.push('link--incomplete');
         }
 
         return classes.join(' ');

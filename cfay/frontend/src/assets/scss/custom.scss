@@ -1,7 +1,5 @@
 @import './paper-kit/variables';
 
-
-
 .skill-tree {
   .node-group {
     cursor: pointer;
@@ -60,7 +58,21 @@
     stroke-width: 1px;
   }
 
-  &.skill-display-1,&.skill-display-2{
+  &.skill-display-1,
+  &.skill-display-2 {
+    .link {
+      &.link--complete,
+      &.link--in-progress {
+        stroke: #3d3d3d;
+      }
+      &.link--in-progress {
+        stroke-dasharray: 5, 5;
+      }
+      &.link--incomplete {
+        stroke: none;
+      }
+    }
+
     .node--incomplete {
       opacity: 0.4;
 
@@ -69,9 +81,11 @@
       }
     }
   }
-
-
-
+  &.skill-display-2 {
+    .node--incomplete {
+      display: none;
+    }
+  }
 }
 
 .loading-mask-wrapper {
