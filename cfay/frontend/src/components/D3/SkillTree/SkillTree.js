@@ -136,8 +136,12 @@ function SkillTree(props) {
 
   function updateNodes(nodesData, source) {
     // Normalize for fixed-depth.
+    let maxDepth = 0;
     nodesData.forEach((node) => {
       node.y = node.depth * 80;
+      if (node.depth > maxDepth) {
+        maxDepth = node.depth;
+      }
       if (category) {
         node.data.catagory = category;
       }
@@ -269,6 +273,10 @@ function SkillTree(props) {
   function update(source) {
     // Assigns the x and y position for the nodes
     const treeData = tree(rootNode);
+    d3.select(d3Container.current).attr(
+      'height',
+      treeData.height * 80 + margin.top + margin.bottom,
+    );
 
     // Compute the new tree layout.
     const nodes = treeData.descendants();
