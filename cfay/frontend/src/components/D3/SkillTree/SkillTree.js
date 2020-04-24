@@ -15,7 +15,7 @@ function SkillTree(props) {
 
   const [notice, setNotice] = React.useState(false);
   const [modalData, setModalData] = React.useState({});
-  const [updateD3, setUpdateD3] = React.useState(true);
+  const [updateD3, setUpdateD3] = React.useState(false);
   const [width, setWidth] = React.useState(1000);
   const [selectedSkillDisplay, setSelectedSkillDisplay] = React.useState('0');
   const [isAuthenticated, setIsAuthenticated] = useState(null);
@@ -144,6 +144,10 @@ function SkillTree(props) {
       }
       if (category) {
         node.data.catagory = category;
+      }
+      if (!skills.noSkills && !node.data.root && !node.data.pathRoot) {
+        node.data.skillID = node.data.name.replace(/\s+/g, '').toLowerCase();
+        node.data = _.merge(node.data, skills[node.data.skillID]);
       }
     });
 
@@ -302,30 +306,36 @@ function SkillTree(props) {
       updateRoot(data[node.data.dataPath]);
       return;
     }
-    node.data.skillID = node.data.name.replace(/\s+/g, '').toLowerCase();
-    node.data = _.merge(node.data, skills[node.data.skillID]);
     node.data.category = category;
 
     setModalData(_.merge(node.data, skills[node.data.skillID]));
     setNotice(true);
   }
-
   useEffect(() => {
-    if (data && d3Container.current && updateD3 && !_.isEmpty(skills)) {
+    if (data && d3Container.current && updateD3) {
       setWidth(d3Container.current.parentElement.clientWidth - margin.left - margin.right);
 
-      svg = d3
-        .select(d3Container.current)
-        .attr('width', width + margin.right + margin.left)
-        .attr('height', height + margin.top + margin.bottom)
-        .append('g')
-        .attr('transform', `translate(${margin.left},${margin.top})`);
+      if (!svg) {
+        svg = d3
+          .select(d3Container.current)
+          .attr('width', width + margin.right + margin.left)
+          .attr('height', height + margin.top + margin.bottom)
+          .append('g')
+          .attr('transform', `translate(${margin.left},${margin.top})`);
+      }
 
       tree = d3.tree().size([width, height]);
       updateRoot(data.root);
       setUpdateD3(false);
     }
-  }, [data, d3Container.current, skills]);
+  }, [data, d3Container.current, updateD3]);
+
+  useEffect(() => {
+    if (skills.noSkills){
+      return;
+    }
+    setUpdateD3(true);
+  }, [skills]);
 
   function skillTreeClasses() {
     return `skill-tree skill-display-${selectedSkillDisplay}`;

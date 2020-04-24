@@ -2,7 +2,7 @@ import _ from 'lodash';
 import { GET_SKILLS, GET_SKILL, DELETE_SKILL, ADD_SKILL } from '../actions/types';
 
 const initialState = {
-  skills: {},
+  skills: { noSkills: true },
 };
 
 export default function (state = initialState, action) {
@@ -25,9 +25,12 @@ export default function (state = initialState, action) {
         skills: _.filter(state.skills, (skill) => skill.id !== action.payload),
       };
     case ADD_SKILL:
+      // eslint-disable-next-line no-case-declarations
+      const { skills } = state;
+      skills[action.payload.skillID] = action.payload;
       return {
         ...state,
-        skills: [...state.skills, action.payload],
+        skills,
       };
 
     default:

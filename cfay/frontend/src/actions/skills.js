@@ -2,7 +2,7 @@ import axios from 'axios';
 import { createMessage, returnErrors } from './messages';
 import { tokenConfig } from './auth';
 
-import { GET_SKILLS, GET_SKILL, DELETE_SKILL, ADD_SKILL } from './types';
+import { GET_SKILLS, GET_SKILL, DELETE_SKILL, ADD_SKILL, USER_UPDATED } from './types';
 
 // GET SKILLS
 export const getSkills = () => (dispatch, getState) => {
@@ -49,9 +49,8 @@ export const addSkill = (skill) => (dispatch, getState) => {
   const payload = JSON.stringify(skill);
   if (skill.id) {
     axios
-      .put(`/api/skills/${skill.id}/`, payload, tokenConfig(getState))
+      .patch(`/api/skills/${skill.id}/`, payload, tokenConfig(getState))
       .then((res) => {
-        dispatch(createMessage({ updateSkill: 'Skill Updated' }));
         dispatch({
           type: ADD_SKILL,
           payload: res.data,
@@ -63,6 +62,7 @@ export const addSkill = (skill) => (dispatch, getState) => {
   axios
     .post('/api/skills/', payload, tokenConfig(getState))
     .then((res) => {
+      console.log(res.data);
       dispatch(createMessage({ addSkill: 'Skill Added' }));
       dispatch({
         type: ADD_SKILL,

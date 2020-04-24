@@ -1,4 +1,4 @@
-import React  from 'react';
+import React from 'react';
 import { useDispatch } from 'react-redux';
 import { Button, Col, FormGroup, Input, Row } from 'reactstrap';
 import TagsInput from 'react-tagsinput';
@@ -7,7 +7,7 @@ import { addSkill } from '../../../actions/skills';
 import ImageUpload from '../../CustomUpload/ImageUpload';
 
 function SkillForm(props = {}) {
-  const { data = {}, isTest = false } = props;
+  const { data = {}, isTest = false, setEdit } = props;
   const {
     description = '',
     difficulty = 'default',
@@ -18,7 +18,7 @@ function SkillForm(props = {}) {
     videoURL = '',
     name = '',
     skillID = '',
-    id
+    id,
   } = data;
   const [_description, setDescription] = React.useState(description);
   const [_musclesUsed, setMusclesUsed] = React.useState(musclesUsed);
@@ -32,7 +32,6 @@ function SkillForm(props = {}) {
   const _category = category ? [category] : [];
   const dispatch = useDispatch();
 
-
   const onSubmit = (e) => {
     e.preventDefault();
     const skillPayload = {
@@ -41,7 +40,7 @@ function SkillForm(props = {}) {
       musclesUsed: _musclesUsed,
       relatedInjuries: _relatedInjuries,
       otherNames: _otherNames,
-      video_url: _videoURL,
+      videoURL: _videoURL,
       name: _name,
       skillID: _skillID,
       difficulty: _difficulty.join(''),
@@ -195,19 +194,21 @@ function SkillForm(props = {}) {
           </Col>
         </Row>
         <Row className="buttons-row">
-          <Col md="4" sm="4">
-            <Button block className="btn-round" color="danger" outline type="reset">
+          <Col>
+            <Button
+              block
+              className="btn-round"
+              color="danger"
+              outline
+              type="reset"
+              onClick={() => setEdit(false)}
+            >
               Cancel
             </Button>
           </Col>
-          <Col md="4" sm="4">
-            <Button block className="btn-round" color="primary" outline type="submit">
-              Save
-            </Button>
-          </Col>
-          <Col md="4" sm="4">
+          <Col>
             <Button block className="btn-round" color="primary" type="submit">
-              Save &amp; Publish
+              Save
             </Button>
           </Col>
         </Row>
