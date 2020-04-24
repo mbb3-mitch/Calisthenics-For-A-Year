@@ -3,6 +3,12 @@
 .skill-tree {
   .node-group {
     cursor: pointer;
+    &:hover {
+      fill: $info-color;
+      .rect {
+        fill: $bg-info;
+      }
+    }
     .rect {
       fill: #fff;
       stroke: steelblue;

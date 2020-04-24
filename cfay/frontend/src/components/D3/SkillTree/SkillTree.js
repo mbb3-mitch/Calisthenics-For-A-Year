@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
 import { useDispatch, useSelector } from 'react-redux';
 import _ from 'lodash';
@@ -11,12 +11,22 @@ function SkillTree(props) {
   const { data } = props;
   const dispatch = useDispatch();
   const skills = useSelector((state) => _.get(state, 'skills.skills'));
+  const auth = useSelector((state) => _.get(state, 'auth'));
 
   const [notice, setNotice] = React.useState(false);
   const [modalData, setModalData] = React.useState({});
   const [updateD3, setUpdateD3] = React.useState(true);
   const [width, setWidth] = React.useState(1000);
   const [selectedSkillDisplay, setSelectedSkillDisplay] = React.useState('0');
+  const [isAuthenticated, setIsAuthenticated] = useState(null);
+
+  useEffect(() => {
+    setIsAuthenticated(auth.isAuthenticated);
+  }, [auth]);
+
+  useEffect(() => {
+    setSelectedSkillDisplay(isAuthenticated ? '1' : '0');
+  }, [isAuthenticated]);
 
   useEffect(() => {
     dispatch(getSkills());
@@ -216,7 +226,7 @@ function SkillTree(props) {
           rootNode: isParentRootNode,
           complete: isParentComplete,
         } = node.parent.data;
-        if (isRootNode && isParentRoot) {
+        if (isRootNode || isParentRoot) {
           classes.push('link--root');
         } else if (isComplete && (isParentRootNode || isParentComplete)) {
           classes.push('link--complete');
@@ -314,40 +324,42 @@ function SkillTree(props) {
   }
   return (
     <div className="skill-tree-container">
-      <FormGroup tag="fieldset" className="pull-right pt-3">
-        <FormGroup check>
-          <Label check>
-            <Input
-              type="radio"
-              name="skill-display"
-              value="0"
-              checked={selectedSkillDisplay === '0'}
-              onChange={(e) => setSelectedSkillDisplay(e.target.value)}
-            />
-            All Skills
-          </Label>
-          <Label check>
-            <Input
-              type="radio"
-              name="skill-display"
-              value="1"
-              checked={selectedSkillDisplay === '1'}
-              onChange={(e) => setSelectedSkillDisplay(e.target.value)}
-            />
-            Completed Skills
-          </Label>
-          <Label check>
-            <Input
-              type="radio"
-              name="skill-display"
-              value="2"
-              checked={selectedSkillDisplay === '2'}
-              onChange={(e) => setSelectedSkillDisplay(e.target.value)}
-            />
-            Progression
-          </Label>
+      {isAuthenticated && (
+        <FormGroup tag="fieldset" className="pull-right pt-3">
+          <FormGroup check>
+            <Label check>
+              <Input
+                type="radio"
+                name="skill-display"
+                value="0"
+                checked={selectedSkillDisplay === '0'}
+                onChange={(e) => setSelectedSkillDisplay(e.target.value)}
+              />
+              All Skills
+            </Label>
+            <Label check>
+              <Input
+                type="radio"
+                name="skill-display"
+                value="1"
+                checked={selectedSkillDisplay === '1'}
+                onChange={(e) => setSelectedSkillDisplay(e.target.value)}
+              />
+              Completed Skills
+            </Label>
+            <Label check>
+              <Input
+                type="radio"
+                name="skill-display"
+                value="2"
+                checked={selectedSkillDisplay === '2'}
+                onChange={(e) => setSelectedSkillDisplay(e.target.value)}
+              />
+              Progression
+            </Label>
+          </FormGroup>
         </FormGroup>
-      </FormGroup>
+      )}
       <svg className={skillTreeClasses()} ref={d3Container} />
       <SkillTreeModal
         isOpen={notice}
