@@ -67,13 +67,14 @@ function SkillForm(props = {}) {
               <Input
                 className="border-input"
                 placeholder="https://example.com/?video=abc123"
-                type="text"
+                type="url"
                 /* eslint-disable-next-line max-len */
                 pattern="https:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)"
                 onChange={(e) => setVideoURL(e.target.value)}
                 value={_videoURL}
               />
             </FormGroup>
+
             <FormGroup className={isTest ? '' : 'invisible'}>
               <h6>
                 Name<span className="icon-danger">*</span>

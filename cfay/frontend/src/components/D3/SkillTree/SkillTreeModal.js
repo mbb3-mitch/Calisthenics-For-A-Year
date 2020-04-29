@@ -4,6 +4,7 @@ import _ from 'lodash';
 import { useSelector } from 'react-redux';
 import SkillInfo from './SkillInfo';
 import SkillForm from './SkillForm';
+import SkillTrainingForm from './SkillTrainingForm';
 
 function SkillTreeModal(props) {
   const [edit, setEdit] = useState(false);
@@ -46,6 +47,10 @@ function SkillTreeModal(props) {
       </div>
       <div className="modal-body">
         {edit ? <SkillForm data={data} setEdit={setEdit} /> : <SkillInfo data={data} />}
+        {!edit && isAuthenticated && <>
+          <hr/>
+          <SkillTrainingForm data={data}/>
+        </>}
       </div>
       <div className="modal-footer">
         <Button className="btn-link" color="primary" type="button" onClick={() => toggle(false)}>
