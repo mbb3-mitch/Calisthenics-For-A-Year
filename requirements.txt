@@ -1,7 +1,7 @@
 asgiref==3.2.7
 cffi==1.14.0
 cryptography==2.9
-Django==3.0.5
+Django==4.2.26
 django-cors-headers==3.2.1
 django-environ==0.4.5
 django-rest-knox==4.1.0
