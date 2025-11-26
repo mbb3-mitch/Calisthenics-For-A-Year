@@ -1,7 +1,7 @@
 # Calisthenics For A Year
 
-Early-stage full-stack app for exploring calisthenics progressions, storing skill data, and authenticating users.
-Built with Django REST on the backend and a React/Redux frontend styled with Paper Kit components.
+Full-stack app to explore calisthenics progressions, catalog skills, and manage authenticated users.
+Built to centralize scattered variations and training notes, while gaining hands-on experience with Django/DRF, React hooks, and Redux.
 Live production: https://calisthenicsforayear.com/ (content updates are admin-only).
 
 ## Features
@@ -69,6 +69,11 @@ Live production: https://calisthenicsforayear.com/ (content updates are admin-on
 - Optional seeding/fixtures for common skills and demo users
 
 ## Screenshots
-- `assets/screenshots/home.png`
-- `assets/screenshots/skill-detail.png`
-- `assets/screenshots/progression-tree.png`
+<div>
+  <img src="assets/screenshots/login.png" alt="Login" width="420" />
+  <img src="assets/screenshots/skill-detail.png" alt="Skill Detail" width="420" />
+</div>
+<div>
+  <img src="assets/screenshots/calisthenics-tree-1.png" alt="Progression Tree 1" width="420" />
+  <img src="assets/screenshots/calisthenics-tree-HPull.png" alt="Progression Tree 2" width="420" />
+</div>

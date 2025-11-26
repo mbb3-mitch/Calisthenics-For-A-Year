@@ -31,4 +31,4 @@ echo "==> Creating PostgreSQL backup to $BACKUP_FILE"
 pg_dump "$DATABASE_URL" | gzip > "$BACKUP_FILE"
 
 echo "==> Backup complete: $BACKUP_FILE"
-echo "You can copy this file locally via: scp <user>@<vm-host>:\"$BACKUP_FILE\" ."
+echo "You can copy this file locally via: scp <user>@calisthenicsforayear.com:\"$BACKUP_FILE\" ."
